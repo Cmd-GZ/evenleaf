@@ -11,7 +11,7 @@
 
 | 目录 / 文件 | 职责范围 | 维护铁律 |
 |---|---|---|
-| [`worldview/`](worldview/) | **世界层**：生态重启、记忆消除场、月之都、神代、西亚与中国史设定，及未定稿草稿（[`drafts/`](worldview/drafts/)） | 只写世界本身，不写书名、章次、版次与写作计划；`drafts/` 未定稿不得视作既成事实；已定稿世界观与各书冲突时以世界层为准（详 [`worldview/AGENTS.md`](worldview/AGENTS.md)） |
+| [`worldview/`](worldview/) | **世界层**：生态重启、记忆消除场、秘封时代（含月之都）、神代、西亚与中国史设定，及未定稿草稿（[`drafts/`](worldview/drafts/)） | 只写世界本身，不写书名、章次、版次与写作计划；`drafts/` 未定稿不得视作既成事实；已定稿世界观与各书冲突时以世界层为准（详 [`worldview/AGENTS.md`](worldview/AGENTS.md)） |
 | [`meta/`](meta/) | **出版层**：丛书书目、版本链、人物档案与出版版权字段 | 版权页、ISBN、译者署名与版本链以 [`meta/当前状态.md`](meta/当前状态.md) 和 [`meta/出版信息.md`](meta/出版信息.md) 为准 |
 | [`shared/style/`](shared/style/) | **共用版式基座**：全套书共用的页面、字体、封面框与前置宏 | 改一次影响全部卷目；单本书特有宏只写在该书自身的 `preamble.tex` |
 | [`books/`](books/) | **成书目录**：一书一目录，各自独立构建与维护专属 `SETTING.md` | 遵守成书文风与跨书体例，不越界改写其他已定稿卷目（详 [`books/AGENTS.md`](books/AGENTS.md)） |
