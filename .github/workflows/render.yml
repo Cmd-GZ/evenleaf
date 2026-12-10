@@ -39,14 +39,14 @@ jobs:
         uses: actions/cache/restore@v4
         with:
           path: .ci/texlive
-          key: texlive-${{ runner.os }}-v1
+          key: texlive-${{ runner.os }}-v2
 
       - name: 取缓存（字体）
         id: cache_fonts
         uses: actions/cache/restore@v4
         with:
           path: .ci/fonts
-          key: fonts-${{ runner.os }}-v1
+          key: fonts-${{ runner.os }}-v2
 
       - name: 装系统小工具（每次都装，很快）
         run: |
@@ -88,10 +88,20 @@ jobs:
           set -euo pipefail
           sudo apt-get update -qq
           sudo apt-get install -y -qq --no-install-recommends \
-            fonts-noto-core fonts-noto-cjk fonts-noto-cjk-extra unzip curl
-          mkdir -p .ci/fonts/noto .ci/fonts/mono
+            fonts-noto-core unzip curl
+          mkdir -p .ci/fonts/noto .ci/fonts/noto-cjk .ci/fonts/mono
           cp -a /usr/share/fonts/truetype/noto/. .ci/fonts/noto/
-          cp -a /usr/share/fonts/opentype/noto/. .ci/fonts/noto/
+          # 锁定 Noto CJK 官方固定版本（Serif 2.003 / Sans 2.004），避免与本地滚动环境分页漂移
+          CJK_SERIF="https://raw.githubusercontent.com/notofonts/noto-cjk/Serif2.003/Serif/OTC"
+          CJK_SANS="https://raw.githubusercontent.com/notofonts/noto-cjk/Sans2.004/Sans/OTC"
+          for f in NotoSerifCJK-Regular.ttc NotoSerifCJK-Bold.ttc; do
+            curl -fL --retry 5 --retry-all-errors --retry-delay 5 --connect-timeout 20 \
+              -o ".ci/fonts/noto-cjk/$f" "$CJK_SERIF/$f"
+          done
+          for f in NotoSansCJK-Regular.ttc NotoSansCJK-Bold.ttc; do
+            curl -fL --retry 5 --retry-all-errors --retry-delay 5 --connect-timeout 20 \
+              -o ".ci/fonts/noto-cjk/$f" "$CJK_SANS/$f"
+          done
           URL="${MONO_FONT_URL:-https://github.com/SpaceTimee/Fusion-JetBrainsMapleMono/releases/latest/download/JetBrainsMapleMono-XX-XX-XX-XX.zip}"
           curl -fL --retry 5 --retry-all-errors --retry-delay 5 --connect-timeout 20 -o /tmp/mono.zip "$URL"
           unzip -o -q /tmp/mono.zip -d .ci/fonts/mono/
@@ -101,14 +111,14 @@ jobs:
         uses: actions/cache/save@v4
         with:
           path: .ci/texlive
-          key: texlive-${{ runner.os }}-v1
+          key: texlive-${{ runner.os }}-v2
 
       - name: 存缓存（字体）
         if: always() && steps.cache_fonts.outputs.cache-hit != 'true'
         uses: actions/cache/save@v4
         with:
           path: .ci/fonts
-          key: fonts-${{ runner.os }}-v1
+          key: fonts-${{ runner.os }}-v2
 
       - name: 挂上 TeX 与字体
         run: |
@@ -118,6 +128,7 @@ jobs:
           # 字体装到用户目录
           mkdir -p "$HOME/.local/share/fonts"
           cp -a .ci/fonts/noto/. "$HOME/.local/share/fonts/" 2>/dev/null || true
+          cp -a .ci/fonts/noto-cjk/. "$HOME/.local/share/fonts/" 2>/dev/null || true
           cp -a .ci/fonts/mono/. "$HOME/.local/share/fonts/" 2>/dev/null || true
           # 基座写死 Path=/usr/share/fonts/noto/，这里指过去
           sudo mkdir -p /usr/share/fonts
