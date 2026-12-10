@@ -1,0 +1,59 @@
+% ===================================================================
+%  《记忆消除场通论》专用版式
+%
+%  丛书基座在 ../../shared/style/series-base.tex；本书只在这里追加
+%  本书特有的样式与数学环境。跨书共用的东西一律改基座，不要改这里。
+% ===================================================================
+
+\input{../../shared/style/series-base}
+\input{../../shared/style/series-frontmatter}
+
+% ---- 页眉用的书名（基座读 \volumetitle） ----
+\renewcommand{\volumetitle}{记忆消除场通论}
+
+% ---- 方程按章编号（(1.1)、(4.2)），配合基础物理与数理专著体例 ----
+\numberwithin{equation}{chapter}
+
+% ---- 章首小序 ----------------------------------------------------
+% 用法：\kaishou{两三行的提要}，紧接在 \epigraphbox 之后、第一节之前。
+\newcommand{\kaishou}[1]{%
+  \begingroup
+  \vspace{1.5mm}%
+  \noindent\begin{minipage}{\textwidth}%
+    \small\linespread{1.32}\selectfont\color{pencil}%
+    \parindent=0pt\relax#1%
+  \end{minipage}%
+  \vspace{3mm}\par
+  \endgroup}
+
+% ---- 数理专著专用定义／命题／注记环境（克制灰阶，契合丛书单色版式） ----
+\newcounter{fielddef}[chapter]
+\renewcommand{\thefielddef}{\thechapter.\arabic{fielddef}}
+\newenvironment{fielddef}[1][]{%
+  \refstepcounter{fielddef}%
+  \par\vspace{2.5mm}\noindent
+  {\sffamily\small 定义 \thefielddef\if\relax\detokenize{#1}\relax\else（#1）\fi}\quad
+}{\par\vspace{2mm}}
+
+\newcounter{fieldprop}[chapter]
+\renewcommand{\thefieldprop}{\thechapter.\arabic{fieldprop}}
+\newenvironment{fieldprop}[1][]{%
+  \refstepcounter{fieldprop}%
+  \par\vspace{2.5mm}\noindent
+  {\sffamily\small 命题 \thefieldprop\if\relax\detokenize{#1}\relax\else（#1）\fi}\quad
+}{\par\vspace{2mm}}
+
+\newenvironment{fieldrem}{%
+  \par\vspace{1.5mm}\noindent
+  {\sffamily\small\color{graphite}注记}\quad\small\color{graphite}%
+}{\par\vspace{2mm}}
+
+% ---- 本书 ISBN 978-5-317-07108-0 的 EAN-13 图案（95 模块，30 段） ----
+\newcommand{\EANthirteenFD}[2]{%
+  \foreach \a/\b in {0/1,2/1,4/3,8/2,13/1,16/1,
+                      18/3,23/1,25/4,30/1,32/2,36/2,
+                      39/3,43/2,46/1,48/1,50/3,55/1,
+                      57/1,61/1,64/2,68/2,71/3,76/1,
+                      78/1,81/1,85/3,90/1,92/1,94/1}{%
+    \fill ({(\a)*(#1)},0) rectangle ({(\a+\b)*(#1)},#2);%
+  }}
