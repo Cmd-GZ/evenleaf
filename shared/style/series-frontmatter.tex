@@ -38,52 +38,47 @@
 }
 
 % ---- 丛书页 ---------------------------------------------------------
-% 用法：\seriespage{vii}
-% 参数为本书的卷次（小写罗马数字），该行加粗；其余各行照排。
+% 用法：\seriespage{i} / \seriespage{xiii} / \seriespage{vii}
+% 参数为本书匹配键（保持与既有卷目源码向后兼容），该行加粗；开放式不编号排印。
 \newcommand{\seriespage}[1]{%
   \clearpage
   \thispagestyle{empty}%
   \begin{center}
-  \vspace*{12mm}
-  {\sffamily\small 远东异端史料与文明起源重构丛书}\\[3mm]
+  \vspace*{14mm}
+  {\sffamily\small 异端史料与文明起源重构丛书}\\[3mm]
   {\sffamily\footnotesize\color{pencil}%
-   Восточные еретические источники и реконструкция происхождения цивилизаций}\\[10mm]
-  {\sffamily\small 主编\quad А.\,В.\,巴兰尼科夫}
+   HETERODOX SOURCES AND CIVILIZATION ORIGINS}\\[10mm]
+  {\sffamily\small VFS 基金会异常文献部\ ·\ 国际编委会\quad 编}
   \end{center}
-  \vspace{6mm}
-  {\footnotesize\linespread{1.5}\selectfont
-   \begin{list}{}{\leftmargin=8mm \itemindent=-8mm \topsep=0pt \parsep=0pt}
-   \seriesrow{i}{《月之都——〈广寒宫残简〉辑佚与考释》}{巴兰尼科夫 辑校}{#1}
-   \seriesrow{ii}{西周“天车”铭文与星际物流}{库兹涅佐夫}{#1}
-   \seriesrow{iii}{秦俑坑第 4 号坑未被发掘的部分}{谢列兹尼奥娃}{#1}
-   \seriesrow{iv}{汉代地动仪作为引力波天线之功能}{巴兰尼科夫}{#1}
-   \seriesrow{v}{三国时期的电磁抛射技术与后勤}{彼得罗夫}{#1}
-   \seriesrow{vi}{敦煌卷子中的密钥学残卷}{伊万年科}{#1}
-   \seriesrow{vii}{战争的雷霆——记一种可能的中国历史}{巴兰尼科夫}{#1}
-   \seriesrow{viii}{唐长安城反物质管网复原}{巴兰尼科夫}{#1}
-   \seriesrow{ix}{明代锦衣卫外骨骼兵人体质档案}{张建国}{#1}
-   \seriesrow{x}{郑和舰队南极补给点考}{巴兰尼科夫}{#1}
-   \seriesrow{xi}{太医院基因工坊编年}{巴兰尼科夫}{#1}
-   \seriesrow{xii}{记忆消除场通论}{索科洛夫}{#1}
-   \seriesrow{xiii}{月之都——记一个不想变化的文明}{[日]\,太田顺也}{#1}
+  \vspace{8mm}
+  {\sffamily\scriptsize\color{pencil}\noindent 已刊及在印书目\par}
+  \vspace{3mm}
+  {\footnotesize\linespread{1.65}\selectfont
+   \begin{list}{}{\leftmargin=5mm \itemindent=-5mm \topsep=0pt \parsep=0pt}
+   \seriesrow{i}{《月之都——〈广寒宫残简〉辑佚与考释》}{[俄]\,巴兰尼科夫 辑校}{#1}
+   \seriesrow{xiii}{《月之都——记一个不想变化的文明》}{[日]\,太田顺也}{#1}
+   \seriesrow{vii}{《战争的雷霆——记一种可能的中国历史》}{[俄]\,巴兰尼科夫}{#1}
+   \seriesrow{xii}{《记忆消除场通论》}{[俄]\,索科洛夫}{#1}
+   \seriesrow{viii}{《唐长安城反物质管网复原》（在印）}{[俄]\,巴兰尼科夫}{#1}
+   \seriesrow{x}{《郑和舰队南极补给点考》（在印）}{[俄]\,巴兰尼科夫}{#1}
    \end{list}}
-  \vspace{10mm}
+  \vspace{12mm}
   {\footnotesize\color{pencil}
-   本丛书所收，均为对远东地区「异端史料」之重新整理与研究。\\
-   各卷可独立阅读，互不倚赖；引用遵循各卷自行之体例。\\[2mm]
-   全书共十三卷；第十三卷卷次暂定。}
+   本丛书所收，均为对异常与「异端史料」之重新整理与研究。\\
+   本丛书由 VFS 基金会联合各国合作学术出版社开放出版，随档案整理与解密进度陆续刊行；\\
+   各册独立成书，不设固定总卷数，引用遵循各册自行之体例。}
   \clearpage
 }
 
-% 单行。第 4 个参数为本书卷次，相符则整行加粗。
+% 单行。第 4 个参数为本书匹配键，相符则整行加粗（不印固定卷号）。
 \makeatletter
 \newcommand{\seriesrow}[4]{%
   \def\@tmp{#4}%
   \def\@mine{#1}%
   \ifx\@tmp\@mine
-    \item \textbf{\textsc{#1}}\hspace{3mm}\textbf{#2}\hfill\textbf{#3}%
+    \item \textbf{·}\hspace{2.5mm}\textbf{#2}\hfill\textbf{#3}%
   \else
-    \item \textsc{#1}\hspace{4mm}#2\hfill #3%
+    \item ·\hspace{2.5mm}#2\hfill #3%
   \fi
 }
 \makeatother
