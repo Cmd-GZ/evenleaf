@@ -12,8 +12,16 @@ on:
   pull_request:
     paths:
       - 'books/**/*.tex'
+      - 'books/*/build.sh'
       - 'shared/**'
+      - 'texmf/**'
+      - '.github/workflows/render.yml'
   workflow_dispatch:
+    inputs:
+      force_all:
+        description: '强制全量重编所有卷目'
+        type: boolean
+        default: true
 
 permissions:
   contents: write
@@ -34,27 +42,149 @@ jobs:
         with:
           fetch-depth: 0
 
-      - name: 取缓存（TeX）
-        id: cache_tex
-        uses: actions/cache/restore@v4
-        with:
-          path: .ci/texlive
-          key: texlive-${{ runner.os }}-v1
-
-      - name: 取缓存（字体）
-        id: cache_fonts
-        uses: actions/cache/restore@v4
-        with:
-          path: .ci/fonts
-          key: fonts-${{ runner.os }}-v1
-
       - name: 装系统小工具（每次都装，很快）
         run: |
           sudo apt-get update -qq
           sudo apt-get install -y -qq --no-install-recommends poppler-utils
 
+      - name: 判定编译范围并复用未改动卷
+        id: plan
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          EVENT_NAME: ${{ github.event_name }}
+          PR_BASE: ${{ github.event.pull_request.base.sha }}
+          FORCE_ALL: ${{ inputs.force_all }}
+        run: |
+          set -euo pipefail
+          shopt -s nullglob
+          mkdir -p .ci
+          : > .ci/book_source.tsv
+
+          ALL_BOOKS=()
+          for d in books/*/; do
+            [ -f "$d/build.sh" ] || continue
+            ALL_BOOKS+=("$(basename "$d")")
+          done
+          if [ "${#ALL_BOOKS[@]}" -eq 0 ]; then
+            echo "::error::books/ 下没有找到任何含 build.sh 的书目"; exit 1
+          fi
+
+          CUR_SHA=$(git rev-parse --short HEAD)
+          BUILD_ALL=0
+          REASON=""
+          PREV_TAG=""
+          PREV_SHA=""
+          CHANGED_BOOKS=""
+
+          if [ "$EVENT_NAME" = "workflow_dispatch" ] && [ "${FORCE_ALL:-true}" = "true" ]; then
+            BUILD_ALL=1
+            REASON="手动触发全量重编"
+          elif [ "$EVENT_NAME" = "pull_request" ]; then
+            CHANGED_FILES=$(git diff --name-only "$PR_BASE..HEAD" || true)
+            if printf '%s\n' "$CHANGED_FILES" | grep -qE '^(shared/|texmf/|\.github/workflows/render\.yml$)'; then
+              BUILD_ALL=1
+              REASON="PR 涉及共用版式、texmf 或工作流变更"
+            else
+              CHANGED_BOOKS=$(printf '%s\n' "$CHANGED_FILES" \
+                | grep -E '^books/[^/]+/(.+\.tex|build\.sh)$' \
+                | cut -d/ -f2 | sort -u | tr '\n' ' ')
+              REASON="PR 按改动卷增量校验"
+            fi
+          else
+            PREV_TAG=$(gh release view --json tagName --jq .tagName 2>/dev/null || true)
+            if [ -z "$PREV_TAG" ]; then
+              BUILD_ALL=1
+              REASON="尚无历史 Release，全量编译"
+            else
+              PREV_SHA="${PREV_TAG##*-}"
+              if [ "$PREV_SHA" = "$CUR_SHA" ]; then
+                BUILD_ALL=1
+                REASON="与最新 Release 同一提交重跑，全量编译"
+              elif ! git cat-file -e "${PREV_SHA}^{commit}" 2>/dev/null; then
+                BUILD_ALL=1
+                REASON="历史 Release 基线 $PREV_SHA 不在当前提交历史中，回退全量编译"
+              else
+                CHANGED_FILES=$(git diff --name-only "$PREV_SHA..HEAD" || true)
+                if printf '%s\n' "$CHANGED_FILES" | grep -qE '^(shared/|texmf/|\.github/workflows/render\.yml$)'; then
+                  BUILD_ALL=1
+                  REASON="相对 $PREV_SHA 涉及共用版式、texmf 或工作流变更"
+                else
+                  CHANGED_BOOKS=$(printf '%s\n' "$CHANGED_FILES" \
+                    | grep -E '^books/[^/]+/(.+\.tex|build\.sh)$' \
+                    | cut -d/ -f2 | sort -u | tr '\n' ' ')
+                  REASON="相对 $PREV_SHA 按改动卷增量编译"
+                fi
+              fi
+            fi
+          fi
+
+          echo "判定结论：$REASON（BUILD_ALL=$BUILD_ALL，PREV_TAG=${PREV_TAG:-无}）"
+
+          TO_BUILD=()
+          for name in "${ALL_BOOKS[@]}"; do
+            if [ "$BUILD_ALL" -eq 1 ]; then
+              TO_BUILD+=("$name")
+              printf '%s\trebuilt\t-\n' "$name" >> .ci/book_source.tsv
+              continue
+            fi
+
+            if printf ' %s ' "$CHANGED_BOOKS" | grep -q " $name "; then
+              TO_BUILD+=("$name")
+              printf '%s\trebuilt\t-\n' "$name" >> .ci/book_source.tsv
+              continue
+            fi
+
+            # PR 无需复用旧 Release，未改动卷直接跳过
+            if [ "$EVENT_NAME" = "pull_request" ]; then
+              printf '%s\tskipped\t-\n' "$name" >> .ci/book_source.tsv
+              continue
+            fi
+
+            # push：尝试从上一版 Release 复用未改动卷的成品 PDF
+            DIST=$(sed -n 's/^DIST="\(.*\)"/\1/p' "books/$name/build.sh" | head -1)
+            if [ -z "$DIST" ]; then
+              echo "警告：$name/build.sh 未解析出 DIST，回退为本地编译"
+              TO_BUILD+=("$name")
+              printf '%s\trebuilt\t-\n' "$name" >> .ci/book_source.tsv
+              continue
+            fi
+
+            DEST="books/$name/$DIST"
+            if gh release download "$PREV_TAG" -p "$name.pdf" -O "$DEST" --clobber 2>/dev/null \
+               && pdfinfo "$DEST" >/dev/null 2>&1; then
+              echo "复用 $name ← $PREV_TAG/$name.pdf（$(pdfinfo "$DEST" | awk '/^Pages/{print $2}') 页）"
+              printf '%s\treused\t%s\n' "$name" "$PREV_SHA" >> .ci/book_source.tsv
+            else
+              rm -f "$DEST"
+              echo "未能从 $PREV_TAG 复用 $name（可能为新书目），改为本次编译"
+              TO_BUILD+=("$name")
+              printf '%s\trebuilt\t-\n' "$name" >> .ci/book_source.tsv
+            fi
+          done
+
+          echo "to_build=${TO_BUILD[*]:-}" >> "$GITHUB_OUTPUT"
+          echo "need_tex=$([ "${#TO_BUILD[@]}" -gt 0 ] && echo true || echo false)" >> "$GITHUB_OUTPUT"
+          echo "计划本次编译卷目：${TO_BUILD[*]:-（无）}"
+          cat .ci/book_source.tsv
+
+      - name: 取缓存（TeX）
+        if: steps.plan.outputs.need_tex == 'true'
+        id: cache_tex
+        uses: actions/cache/restore@v4
+        with:
+          path: .ci/texlive
+          key: texlive-${{ runner.os }}-v2
+
+      - name: 取缓存（字体）
+        if: steps.plan.outputs.need_tex == 'true'
+        id: cache_fonts
+        uses: actions/cache/restore@v4
+        with:
+          path: .ci/fonts
+          key: fonts-${{ runner.os }}-v2
+
       - name: 装 TinyTeX（只在缓存未命中时）
-        if: steps.cache_tex.outputs.cache-hit != 'true'
+        if: steps.plan.outputs.need_tex == 'true' && steps.cache_tex.outputs.cache-hit != 'true'
         run: |
           set -euo pipefail
           mkdir -p .ci
@@ -81,36 +211,47 @@ jobs:
           cp -a "$HOME/.TinyTeX/." "$CI_TEXDIR/"
 
       - name: 装字体（只在缓存未命中时）
-        if: steps.cache_fonts.outputs.cache-hit != 'true'
+        if: steps.plan.outputs.need_tex == 'true' && steps.cache_fonts.outputs.cache-hit != 'true'
         env:
           MONO_FONT_URL: ${{ vars.MONO_FONT_URL }}
         run: |
           set -euo pipefail
           sudo apt-get update -qq
           sudo apt-get install -y -qq --no-install-recommends \
-            fonts-noto-core fonts-noto-cjk fonts-noto-cjk-extra unzip curl
-          mkdir -p .ci/fonts/noto .ci/fonts/mono
+            fonts-noto-core unzip curl
+          mkdir -p .ci/fonts/noto .ci/fonts/noto-cjk .ci/fonts/mono
           cp -a /usr/share/fonts/truetype/noto/. .ci/fonts/noto/
-          cp -a /usr/share/fonts/opentype/noto/. .ci/fonts/noto/
+          # 锁定 Noto CJK 官方固定版本（Serif 2.003 / Sans 2.004），避免与本地滚动环境分页漂移
+          CJK_SERIF="https://raw.githubusercontent.com/notofonts/noto-cjk/Serif2.003/Serif/OTC"
+          CJK_SANS="https://raw.githubusercontent.com/notofonts/noto-cjk/Sans2.004/Sans/OTC"
+          for f in NotoSerifCJK-Regular.ttc NotoSerifCJK-Bold.ttc; do
+            curl -fL --retry 5 --retry-all-errors --retry-delay 5 --connect-timeout 20 \
+              -o ".ci/fonts/noto-cjk/$f" "$CJK_SERIF/$f"
+          done
+          for f in NotoSansCJK-Regular.ttc NotoSansCJK-Bold.ttc; do
+            curl -fL --retry 5 --retry-all-errors --retry-delay 5 --connect-timeout 20 \
+              -o ".ci/fonts/noto-cjk/$f" "$CJK_SANS/$f"
+          done
           URL="${MONO_FONT_URL:-https://github.com/SpaceTimee/Fusion-JetBrainsMapleMono/releases/latest/download/JetBrainsMapleMono-XX-XX-XX-XX.zip}"
           curl -fL --retry 5 --retry-all-errors --retry-delay 5 --connect-timeout 20 -o /tmp/mono.zip "$URL"
           unzip -o -q /tmp/mono.zip -d .ci/fonts/mono/
 
       - name: 存缓存（TeX）
-        if: always() && steps.cache_tex.outputs.cache-hit != 'true'
+        if: always() && steps.plan.outputs.need_tex == 'true' && steps.cache_tex.outputs.cache-hit != 'true'
         uses: actions/cache/save@v4
         with:
           path: .ci/texlive
-          key: texlive-${{ runner.os }}-v1
+          key: texlive-${{ runner.os }}-v2
 
       - name: 存缓存（字体）
-        if: always() && steps.cache_fonts.outputs.cache-hit != 'true'
+        if: always() && steps.plan.outputs.need_tex == 'true' && steps.cache_fonts.outputs.cache-hit != 'true'
         uses: actions/cache/save@v4
         with:
           path: .ci/fonts
-          key: fonts-${{ runner.os }}-v1
+          key: fonts-${{ runner.os }}-v2
 
       - name: 挂上 TeX 与字体
+        if: steps.plan.outputs.need_tex == 'true'
         run: |
           set -euo pipefail
           # TinyTeX 进 PATH
@@ -118,6 +259,7 @@ jobs:
           # 字体装到用户目录
           mkdir -p "$HOME/.local/share/fonts"
           cp -a .ci/fonts/noto/. "$HOME/.local/share/fonts/" 2>/dev/null || true
+          cp -a .ci/fonts/noto-cjk/. "$HOME/.local/share/fonts/" 2>/dev/null || true
           cp -a .ci/fonts/mono/. "$HOME/.local/share/fonts/" 2>/dev/null || true
           # 基座写死 Path=/usr/share/fonts/noto/，这里指过去
           sudo mkdir -p /usr/share/fonts
@@ -126,6 +268,7 @@ jobs:
           fc-cache -f >/dev/null
 
       - name: 自检（字体 + TeX）
+        if: steps.plan.outputs.need_tex == 'true'
         run: |
           set -euo pipefail
           export PATH="$CI_TEXDIR/bin/x86_64-linux:$PATH"
@@ -140,43 +283,68 @@ jobs:
           kpsewhich ctex.sty >/dev/null || { echo "::error::ctex.sty 缺失"; fail=1; }
           exit "$fail"
 
-      - name: 编译各卷
+      - name: 编译改动卷目（并行）
+        if: steps.plan.outputs.need_tex == 'true'
+        env:
+          TO_BUILD: ${{ steps.plan.outputs.to_build }}
         run: |
           set -euo pipefail
           export PATH="$CI_TEXDIR/bin/x86_64-linux:$PATH"
-          shopt -s nullglob
-          built=0
-          for d in books/*/; do
-            [ -f "$d/build.sh" ] || continue
-            name=$(basename "$d")
-            echo "==== $name ===="
-            ( cd "$d" && ./build.sh )
-            built=$((built+1))
+          read -r -a BOOKS <<< "$TO_BUILD"
+          MAX_JOBS=$(nproc 2>/dev/null || echo 2)
+          [ "$MAX_JOBS" -gt 4 ] && MAX_JOBS=4
+
+          running=0
+          for name in "${BOOKS[@]}"; do
+            (
+              rc=0
+              (cd "books/$name" && ./build.sh) > ".ci/out-$name.log" 2>&1 || rc=$?
+              printf '%s\n' "$rc" > ".ci/rc-$name"
+            ) &
+            running=$((running + 1))
+            if [ "$running" -ge "$MAX_JOBS" ]; then
+              wait -n || true
+              running=$((running - 1))
+            fi
           done
-          if [ "$built" -eq 0 ]; then
-            echo "::error::books/ 下没有找到任何含 build.sh 的书目"; exit 1
-          fi
-          echo "共编译 $built 卷"
+          wait
+
+          fail=0
+          for name in "${BOOKS[@]}"; do
+            rc=$(cat ".ci/rc-$name")
+            echo "==== $name（exit $rc）===="
+            cat ".ci/out-$name.log"
+            [ "$rc" -eq 0 ] || fail=1
+          done
+          echo "本次共编译 ${#BOOKS[@]} 卷（最大并行 $MAX_JOBS）"
+          exit "$fail"
 
       - name: 校验日志
         run: |
           set -euo pipefail
-          shopt -s nullglob
-          fail=0; n=0
-          for d in books/*/; do
-            [ -f "$d/build.log" ] || continue
-            n=$((n+1)); name=$(basename "$d"); log="$d/build.log"
-            err=$(grep -c '^!' "$log" || true)
-            unres=$(grep -c 'undefined references' "$log" || true)
-            miss=$(grep -c 'Missing character' "$log" || true)
-            over=$(grep -c '^Overfull' "$log" || true)
-            echo "$name：错误 $err，未解析引用 $unres，缺字 $miss，Overfull $over"
-            [ "$err" -eq 0 ] || fail=1
-            [ "$unres" -eq 0 ] || fail=1
-            [ "$miss" -eq 0 ] || fail=1
-            [ "$over" -eq 0 ] || fail=1
-          done
-          [ "$n" -gt 0 ] || { echo "::error::没有找到 build.log"; exit 1; }
+          fail=0
+          while IFS=$'\t' read -r name mode ref; do
+            [ -n "$name" ] || continue
+            if [ "$mode" = "rebuilt" ]; then
+              log="books/$name/build.log"
+              if [ ! -f "$log" ]; then
+                echo "::error::$name 缺少 build.log"; fail=1; continue
+              fi
+              err=$(grep -c '^!' "$log" || true)
+              unres=$(grep -c 'undefined references' "$log" || true)
+              miss=$(grep -c 'Missing character' "$log" || true)
+              over=$(grep -c '^Overfull' "$log" || true)
+              echo "$name（本次编译）：错误 $err，未解析引用 $unres，缺字 $miss，Overfull $over"
+              [ "$err" -eq 0 ] || fail=1
+              [ "$unres" -eq 0 ] || fail=1
+              [ "$miss" -eq 0 ] || fail=1
+              [ "$over" -eq 0 ] || fail=1
+            elif [ "$mode" = "reused" ]; then
+              echo "$name（沿用 $ref）：已校验 PDF 完整性"
+            else
+              echo "$name（未改动，PR 跳过）"
+            fi
+          done < .ci/book_source.tsv
           exit "$fail"
 
       - name: 上传 PDF
@@ -186,10 +354,10 @@ jobs:
           path: |
             books/*/*.pdf
             !books/*/main.pdf
-          if-no-files-found: error
+          if-no-files-found: warn
 
       - name: 发布到 Release
-        if: github.event_name == 'push' && (github.ref == 'refs/heads/master' || github.ref == 'refs/heads/main')
+        if: (github.event_name == 'push' && (github.ref == 'refs/heads/master' || github.ref == 'refs/heads/main')) || github.event_name == 'workflow_dispatch'
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
@@ -199,7 +367,17 @@ jobs:
           SHA=$(git rev-parse --short HEAD)
           pages() { pdfinfo "$1" | awk '/^Pages/{print $2}'; }
 
-          # 每卷取 build.sh 产出的分发 PDF（排除工作副本 main.pdf），汇总页数供发布说明使用
+          declare -A SRC_LABEL=()
+          while IFS=$'\t' read -r name mode ref; do
+            [ -n "$name" ] || continue
+            if [ "$mode" = "reused" ]; then
+              SRC_LABEL["$name"]="沿用 \`$ref\`"
+            else
+              SRC_LABEL["$name"]="本次编译"
+            fi
+          done < .ci/book_source.tsv
+
+          # 每卷取分发 PDF（本次编译或复用自上一版 Release），汇总页数与来源供发布说明使用
           rows=""
           for d in books/*/; do
             [ -f "$d/build.sh" ] || continue
@@ -212,10 +390,10 @@ jobs:
             if [ -z "$dist" ]; then
               echo "::error::$name 没有产出分发 PDF"; exit 1
             fi
-            rows="$rows| $(basename "$dist") | $(pages "$dist") |\n"
+            rows="$rows| $(basename "$dist") | $(pages "$dist") | ${SRC_LABEL[$name]:-本次编译} |\n"
           done
 
-          NOTES=$(printf '源码 `%s`（%s）自动编译。\n\n| 资产 | 页数 |\n|---|---|\n%b' "$SHA" "$(date -u '+%Y-%m-%d %H:%M UTC')" "$rows")
+          NOTES=$(printf '源码 `%s`（%s）自动构建。\n\n| 资产 | 页数 | 来源 |\n|---|---|---|\n%b' "$SHA" "$(date -u '+%Y-%m-%d %H:%M UTC')" "$rows")
 
           # 每次构建一个独立 release：标签带日期与提交号，历史随时可取
           DATE=$(date -u '+%Y-%m-%d')
@@ -267,6 +445,5 @@ jobs:
               -f label="$(basename "$src" .pdf)" >/dev/null 2>&1 || true
             echo "已上传 $dir.pdf"
           done
-
 
           gh release view "$TAG" --json tagName,url --jq '.tagName + "  " + .url'
