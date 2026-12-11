@@ -65,17 +65,12 @@
 5. **图 6-1**（第六章）：持续外源复读项 $S_0$ 下实证权重的非平衡稳态 $x_*$ 与间歇重读锯齿轨迹示意图；
 6. **图 8-1**（第八章）：四档窗口相对场强与实证权重半衰期对数坐标对照图。
 
-## 六、待决事项（动笔写正文前需确认）
-
-1. **定价与封面视觉微调**：沿用十六开版式，封面底栏改为「日内瓦 · VFS 基金会出版部」（单 `VFS` 徽记），定价待成稿定页数后按国际定价／折合人民币口径核定。
-2. **首章动笔顺序**：确认八章大纲后，即可补齐 `cover.tex`、`frontmatter.tex`、`foreword.tex`、`intro.tex`、`ch1.tex` 与 `build.sh` 启动编译验收。
-
-## 七、进度
+## 六、进度
 
 | 篇目 | 文件 | 状态 |
 |---|---|---|
-| 项目硬设定与规划 | `SETTING.md`、`PLAN.md` | 已初始化（李文亚中文原著、VFS 日内瓦出版部） |
-| 专用版式与条码宏 | `preamble.tex` | 已初始化（含 `978-2-940718-01-6` 实算 EAN-13） |
-| 封面／前置页／构建脚本 | `cover.tex`、`frontmatter.tex`、`main.tex`、`build.sh` | 待大纲确认后建立 |
-| 正文（导论 + 第一至八章） | `intro.tex`、`ch1.tex`—`ch8.tex` | 待动笔 |
-| 后置页（三附录 + 索引 + 封底） | `backmatter.tex`、`coverback.tex` | 待动笔 |
+| 项目硬设定与规划 | `SETTING.md`、`PLAN.md` | 已定稿（李文亚中文原著、VFS 日内瓦出版部） |
+| 专用版式与条码宏 | `preamble.tex` | 已定稿（含 `978-2-940718-01-6` 实算 EAN-13） |
+| 封面／前置页／构建脚本 | `cover.tex`、`frontmatter.tex`、`main.tex`、`build.sh` | 已成稿并核定 79 页（4.94 印张、87 千字） |
+| 正文（自序 + 导论 + 第一至八章） | `foreword.tex`、`intro.tex`、`ch1.tex`—`ch8.tex` | 已成稿（6 幅 `pgfplots` 图版、0 Overfull） |
+| 后置页（三附录 + 索引 + 封底） | `backmatter.tex`、`coverback.tex` | 已成稿（索引经 `build-index.py` 校验 0 漂移） |

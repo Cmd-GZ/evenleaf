@@ -1,0 +1,177 @@
+% ======================= 第四章 =======================
+\chapter{重要度与归类}
+
+\kaishou{记忆消除场从不修改大脑里的画面或文字本身，它动的是附着在每条记忆上的评价权重：有多重要，以及它算不算真事。本章由爱琴海史诗转化、古近东洪水叙事与当代登月双曲线对照出发，将每条记忆的认知权重正式化为无穷维实希尔伯特空间中的状态向量，提出有界增生非正规场蚀算符与累计有效暴露量，在单一动力学框架内给出「单纯淡忘」与「故事化流行」的统一解。}
+
+\section{事实塌缩与故事隆起：跨时代的双曲线实证}
+
+任何只把遗忘写成单一标量指数衰减 $\dot{w} = -\alpha R w$（其中 $w(t)$ 为标量记忆强度，$\alpha$ 为衰变常数，$R$ 为驻留场强）的模型，都会在三类跨越三千年的实证材料面前碰壁。
+
+第一类材料即第二章已经触及的爱琴海案例。公元前 1200 年前后迈锡尼王宫体系解体、线形文字 B 彻底失传后，希腊人并没有把迈锡尼城邦、青铜战车与攻打小亚细亚特洛伊的远征忘得一干二净。相反，在随后的四百年黑暗时代里，这批高度具体的地名、城邦谱系与青铜兵器记忆，经过吟游诗人代代口传，最终凝结为荷马史诗《伊利亚特》与《奥德赛》。19 世纪末施里曼发掘希萨尔勒克（特洛伊遗址）与迈锡尼竖井墓之前，欧洲主流古典学界几乎一致把特洛伊战争当成纯粹的文学虚构。\footnote{M.\,I.\,Finley, \textit{The World of Odysseus}, rev.\ ed., New York: Viking Press, 1978, pp.\,34--50.}记述的实体要素依然留在口传里，但它们从「严肃战史」单向偏转成了「奥林匹斯诸神插手的英雄神话」。
+
+第二类材料来自古代近东。两河流域早王朝时期保存在泥板上的特大区域水患与城邦兴替档案，在公元前二千纪中后期至一千纪同样没有彻底消失，而是演化为《吉尔伽美什史诗》第十一泥板（大英博物馆藏品 \texttt{K 3375}）及希伯来典籍中的大洪水叙事。\footnote{A.\,R.\,George, \textit{The Babylonian Gilgamesh Epic: Introduction, Critical Edition and Cuneiform Texts}, Vol.\,1, Oxford: Oxford University Press, 2003, pp.\,702--725.}人们记得洪水的细节，甚至记得船体尺寸，却不再把泥板当成可核查的水文工程记录。
+
+第三类材料则可以做精确的现代年度计数。笔者将档案 № \texttt{VFS-1998-03} 中 1969—2019 年阿波罗计划相关公开记录按话语属性切分为两条时间序列：其一为严肃科技与历史学术期刊对早年异常样本及原始听证记录的正式引文量（代表「实证归类」分量）；其二为大众媒体、通俗出版物及公众讨论中围绕「登月系摄影棚伪造」「神秘外星谣传」等虚构或阴谋论叙事的提及量（代表「叙事／虚构归类」分量）。数据显示，在 1973 年之后的四十年里，严肃学术引文量按第一章测得的 $\tau_0 \approx 25$ 年规律单调下滑；而虚构与阴谋论叙事的公开提及量却在 1976 年至 2005 年间逆势隆起并持续居于高位，直至近十余年才随代际更替呈缓慢回落趋势。
+
+这一反常交叉揭示了记忆消除场作用机制的几何本质：一条记忆的认知权重绝不是一个单调缩小的正数，它同时包含「模长」（重要程度）与「方向」（将其归类为严肃事实，还是归类为神话、戏说、隐喻、阴谋论或无关紧要的奇谈）。
+
+\section{希尔伯特空间模型与累计有效场蚀暴露量}
+
+要将上述几何直观转化为严密的数学方程，立刻面临一个维度选择难题：人脑对记忆的理解归类方向绝不止「真与假」一根直线，严肃史实、民间寓言、文学隐喻、宗教象征、阴谋论、行政杂务乃至个人梦境在语义空间里彼此交织，根本不存在一个先验的有限基维数 $N$。因此，作为唯象建模假设，笔者不强行指定有限维数，而是将每条记忆 $m$ 在个体 $i$ 认知中的评价权重表征为可分实希尔伯特空间 $\mathcal{H}$（配备内积 $\langle \cdot, \cdot \rangle$ 与诱导范数 $\|\cdot\|$）中的状态向量 $\mathbf{w}_m(t) \in \mathcal{H}$。
+
+在 $\mathcal{H}$ 中取闭子空间 $\mathcal{H}_{\mathrm{fact}}$ 表征「严肃实证子空间」，取其正交补 $\mathcal{H}_{\mathrm{myth}} = \mathcal{H}_{\mathrm{fact}}^\perp$ 表征「非严肃／叙事虚构子空间」，作正交直和分解：
+\begin{equation}
+\mathcal{H} = \mathcal{H}_{\mathrm{fact}} \oplus \mathcal{H}_{\mathrm{myth}}
+\label{eq:ch4-decomp}
+\end{equation}
+记 $P_{\mathrm{fact}}$ 与 $P_{\mathrm{myth}}$ 分别为向两子空间的正交投影算符。对任意非零权重向量 $\mathbf{w}_m(t)$，其总范数 $\|\mathbf{w}_m(t)\|$ 度量该记忆的总体重要程度，实证投影模长 $\|P_{\mathrm{fact}}\mathbf{w}_m(t)\|$ 度量驱动查证与技术维系的有效实证权重，而比值 $\|P_{\mathrm{fact}}\mathbf{w}_m(t)\| / \|\mathbf{w}_m(t)\| \in [0, 1]$ 度量该记忆在真实性归类上的倾向。
+
+在工作记忆非饱和区的线性唯象近似下，结合第三章给出的个体驻留场强 $R_i(t)$（存在通道分异时取对应通道水位 $R_{i,c}(t)$），权重向量的时间演化满足如下一阶发展方程：
+\begin{equation}
+\frac{d\mathbf{w}_m}{dt} = -\chi(t)\,R_i(t)\,\mathcal{A}\,\mathbf{w}_m + \mathbf{S}(t), \qquad \mathbf{w}_m(t) \in \mathcal{H}
+\label{eq:ch4-evolution}
+\end{equation}
+式中各量的物理含义与量纲明确如下：
+\begin{itemize}[leftmargin=2em, itemsep=2pt, topsep=4pt]
+\item $\chi(t) \ge 0$ 为无量纲「有效耦合响应」，统一刻画对象体质、生命活性及该条信息编码形态对场蚀的敏感度（常态常人明文记忆中位值定标为 $\chi = 1$）；
+\item $\mathbf{S}(t) \in \mathcal{H}$（量纲 $[\text{权重}]\cdot[\mathrm{yr}^{-1}]$）为「外源认知输入项」，刻画翻阅原始档案、重读实体专著、持续社会实践或人际交流对记忆权重的定向注入（严肃查证沿 $\mathcal{H}_{\mathrm{fact}}$ 注入，反复文艺改编沿 $\mathcal{H}_{\mathrm{myth}}$ 注入）；
+\item $\mathcal{A}: \mathcal{H} \to \mathcal{H}$（量纲 $[\mathrm{yr}^{-1}]$）为有界线性「场蚀算符」。
+\end{itemize}
+
+在进一步剖析 $\mathcal{A}$ 的结构之前，先引入一个极有用的无量纲标度变量，即「累计有效场蚀暴露量」（cumulative effective exposure）：
+\begin{equation}
+s(t) \equiv \int_{t_0}^{t} \chi(u)\,R_i(u)\,du
+\label{eq:ch4-exposure}
+\end{equation}
+由于 $\mathcal{A}$ 为有界算符，算符指数 $e^{-s\mathcal{A}} = \sum_{n=0}^{\infty} \frac{(-s)^n}{n!}\mathcal{A}^n$ 在算符范数意义下绝对收敛。在无外源输入（$\mathbf{S}(t) \equiv \mathbf{0}$）的自由场蚀条件下，式 \eqref{eq:ch4-evolution} 直接给出闭式解：
+\begin{equation}
+\mathbf{w}_m(t) = e^{-s(t)\mathcal{A}}\,\mathbf{w}_m(t_0)
+\label{eq:ch4-homsol}
+\end{equation}
+存在外源输入时，由常数变易法（Duhamel 公式）可得通解：
+\begin{equation}
+\mathbf{w}_m(t) = e^{-s(t)\mathcal{A}}\,\mathbf{w}_m(t_0) + \int_{t_0}^{t} e^{-[s(t) - s(u)]\mathcal{A}}\,\mathbf{S}(u)\,du
+\label{eq:ch4-duhamel}
+\end{equation}
+式 \eqref{eq:ch4-homsol} 立即导出一条极具实用价值的经验推论：对一条不受外部复读强化的记忆而言，决定其最终认知状态的关键量是积分总量 $s(t)$，与暴露历程的瞬时波形无关。换言之，在高场强 $R = 15$ 下暴露 2 年（$s = 30$），与在当代低场强 $R = 1$ 下暴露 30 年（$s = 30$），在无外源条件下产生完全相同的场蚀演化结果。
+
+\section{有界增生非正规算符 \texorpdfstring{$\mathcal{A}$}{A} 与两类归宿}
+
+场蚀算符 $\mathcal{A}$ 必须同时满足三条来自经验观测的铁约束：第一，不能出现周期振荡，否则一段神话经历漫长时间后会自行旋转变回严肃事实；第二，在无外源强化时，场蚀本身不应凭空放大一条记忆的总重要度模长；第三，必须允许初始纯实证的记忆在实证分量衰减的同时，单向转化出寿命更长的叙事／神话分量。
+
+若简单把 $\mathcal{A}$ 拆成「对称衰减加反对称旋转」，反对称部引入的虚部特征值会导致周期回转，直接违背第一条约束。唯一同时满足三条约束的最简算符形式，是按正交分解 \eqref{eq:ch4-decomp} 写成块下三角有界增生（accretive）非正规线性算符（即演化生成元 $-\mathcal{A}$ 为耗散算符）：\footnote{关于非正规算符的谱性质与非模态瞬态动力学，参见 L.\,N.\,Trefethen and M.\,Embree, \textit{Spectra and Pseudospectra: The Behavior of Nonnormal Matrices and Operators}, Princeton: Princeton University Press, 2005, pp.\,134--165。}
+\begin{equation}
+\mathcal{A} =
+\begin{pmatrix}
+\mathcal{A}_{11} & 0 \\
+-\mathcal{B} & \mathcal{A}_{22}
+\end{pmatrix}
+\label{eq:ch4-operator}
+\end{equation}
+其中 $\mathcal{A}_{11}: \mathcal{H}_{\mathrm{fact}} \to \mathcal{H}_{\mathrm{fact}}$ 与 $\mathcal{A}_{22}: \mathcal{H}_{\mathrm{myth}} \to \mathcal{H}_{\mathrm{myth}}$ 均为有界自伴严格正定算符，满足各向异性谱分离条件：
+\begin{equation}
+\inf\sigma(\mathcal{A}_{11}) \ge \alpha_{\mathrm{fact}} > \sup\sigma(\mathcal{A}_{22}) \ge \inf\sigma(\mathcal{A}_{22}) \ge \alpha_{\mathrm{myth}} > 0
+\label{eq:ch4-spec}
+\end{equation}
+其中 $\sigma(\cdot)$ 表示有界线性算符的谱集，即「当真事记」的最小衰减率 $\alpha_{\mathrm{fact}}$ 严格大于「当故事记」的最大衰减率；块 $(1, 2)$ 为零算符，块 $(2, 1)$ 中的 $\mathcal{B}: \mathcal{H}_{\mathrm{fact}} \to \mathcal{H}_{\mathrm{myth}}$ 为非零有界单向耦合算符（方程前带负号，故 $-\mathcal{A}$ 的 $(2, 1)$ 块为 $+\mathcal{B}$，把实证分量定向输运至叙事子空间），并满足整体增生充分条件：
+\begin{equation}
+\|\mathcal{B}\| \le 2\sqrt{\alpha_{\mathrm{fact}}\,\alpha_{\mathrm{myth}}}
+\label{eq:ch4-accretive}
+\end{equation}
+
+由此可严格导出以下命题（完整泛函证明与 Sylvester 算符方程相似对角化见附录一）：
+
+\begin{fieldprop}[场蚀算符的动力学归宿]
+在无外源输入（$\mathbf{S} \equiv \mathbf{0}$）且条件 \eqref{eq:ch4-spec}、\eqref{eq:ch4-accretive} 成立时，式 \eqref{eq:ch4-evolution} 的解具有三条性质：
+\begin{enumerate}[leftmargin=2em, itemsep=2pt, topsep=2pt]
+\item 总模长单调不增且长期归零：对任意 $\mathbf{w} \in \mathcal{H}$ 有 $\langle \mathcal{A}\mathbf{w}, \mathbf{w} \rangle \ge 0$，故 $\frac{d}{dt}\|\mathbf{w}_m\|^2 \le 0$，总重要度绝不因场蚀本身而增大；当 $s(t) \to \infty$ 时 $\lim_{t\to\infty}\|\mathbf{w}_m(t)\| = 0$。块下三角的零块保证 $\mathcal{H}_{\mathrm{myth}}$ 为 $\mathcal{A}$ 的不变子空间，叙事分量永不自发回流至实证子空间；纯正实谱 $\sigma(\mathcal{A}) = \sigma(\mathcal{A}_{11}) \cup \sigma(\mathcal{A}_{22}) \subset (0, +\infty)$ 亦排除振荡。
+\item 实证分量指数衰减与两类归宿：对任意实证投影非零的记忆，只要 $\chi R_i > 0$，就有
+\begin{equation}
+\frac{d}{dt}\|P_{\mathrm{fact}}\mathbf{w}_m\|^2 = -2\chi R_i \langle \mathcal{A}_{11}P_{\mathrm{fact}}\mathbf{w}_m,\, P_{\mathrm{fact}}\mathbf{w}_m \rangle \le -2\chi\alpha_{\mathrm{fact}}R_i\|P_{\mathrm{fact}}\mathbf{w}_m\|^2
+\label{eq:ch4-factdecay}
+\end{equation}
+因此实证权重严格单调衰减。若耦合 $\mathcal{B}$ 激活了非零慢衰减叙事模态（且不与初始叙事分量精确抵消，精确判据见附录一 Sylvester 方程），则实证占比 $\|P_{\mathrm{fact}}\mathbf{w}_m\| / \|\mathbf{w}_m\| \to 0$，方向不可逆倒向 $\mathcal{H}_{\mathrm{myth}}$；若实证分量在其演化过程中始终处于无耦合模态，则仅发生单纯淡忘而不显著故事化。
+\item 叙事投影的瞬态隆起：即便总模长满足单调不增，对实际激活叙事耦合的初始纯实证记忆，其在 $\mathcal{H}_{\mathrm{myth}}$ 上的投影模长 $\|P_{\mathrm{myth}}\mathbf{w}_m(t)\|$ 仍必经历先增后减的瞬态隆起阶段。
+\end{enumerate}
+\end{fieldprop}
+
+请注意第二条性质所包含的精巧之处：算符并没有强迫天下所有记忆都变成神话。那些落入无耦合模态的枯燥账单与技术明细（如第一章里的 IGY 磁带编号），只会安静地模长归零、随行政规程销毁；而那些激活了叙事耦合的重大历史事件（如特洛伊远征、大洪水或载人登月），则会把衰减下来的实证权重单向泄流进叙事子空间，转化为活得更久的神话或流行故事。
+
+\section{二维约化显式解与阿波罗双曲线校验}
+
+为了直观检验第三条性质并展示数学公式如何落回日常数字，可将式 \eqref{eq:ch4-operator} 约化至一对代表性特征模态（记实证分量为 $x(s)$、叙事分量为 $y(s)$）：
+\begin{equation}
+\mathcal{A}_{\mathrm{2D}} =
+\begin{pmatrix}
+a & 0 \\
+-b & c
+\end{pmatrix}, \qquad a > c > 0,\quad 0 < b \le 2\sqrt{ac}
+\label{eq:ch4-2d}
+\end{equation}
+取初始完全属于严肃实证的记忆 $x(0) = 1,\; y(0) = 0$，直接积分即得精确显式解：
+\begin{equation}
+x(s) = e^{-as}, \qquad y(s) = \frac{b}{a - c}\bigl(e^{-cs} - e^{-as}\bigr)
+\label{eq:ch4-2dsol}
+\end{equation}
+令 $dy/ds = 0$，可立即解出叙事分量达到隆起峰值的累计场蚀暴露量 $s_*$ 及其峰值高度 $y_{\max}$：
+\begin{equation}
+s_* = \frac{\ln(a/c)}{a - c}, \qquad y_{\max} = \frac{b}{a}\left(\frac{c}{a}\right)^{\frac{c}{a - c}}
+\label{eq:ch4-peak}
+\end{equation}
+
+代入具体参数作一算例检验。取第一章标定的当代实证衰减率 $a = \alpha_{\mathrm{fact}} = 0.04\;\mathrm{yr}^{-1}$（特征时间 25 年），取叙事神话分量的慢衰减率 $c = 0.008\;\mathrm{yr}^{-1}$（特征时间 125 年，即故事寿命约为实证记忆的五倍），并取满足增生边界 $b \le 2\sqrt{ac} \approx 0.0358$ 的相对耦合系数 $b = 0.0286\;\mathrm{yr}^{-1}$（即 $b / (2\sqrt{ac}) = 0.80$）。在当代基准 $R = 1.0,\;\chi = 1$ 下（$s = t$），由式 \eqref{eq:ch4-peak} 算出：
+\begin{equation}
+t_* = s_* = \frac{\ln(0.04 / 0.008)}{0.04 - 0.008} = \frac{\ln 5}{0.032} \approx 50.3\;\mathrm{yr}, \qquad y_{\max} \approx 0.479
+\end{equation}
+此时实证分量已跌至 $x(50.3) = e^{-2.012} \approx 0.134$，而叙事分量却恰好爬升至峰值 $0.479$，超出实证分量三倍半有余；与此同时，总权重模长 $\sqrt{x^2 + y^2}$ 从 $1.000$ 单调收缩至 $0.497$，严格未因场蚀本身而放大（见图 \ref{fig:ch4-nonnormal}）。
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}
+\begin{axis}[
+  width=12.6cm, height=6.6cm,
+  xlabel={累计有效场蚀暴露量 $s$（在当代基准 $R=\chi=1$ 下数值上等于年数 $t$）},
+  ylabel={归一化权重分量与总模长},
+  xmin=0, xmax=120,
+  ymin=0, ymax=1.06,
+  xtick={0,20,40,60,80,100,120},
+  ytick={0,0.2,0.4,0.6,0.8,1.0},
+  grid=major,
+  grid style={draw=faintgrey, line width=0.25pt},
+  axis line style={draw=graphite, line width=0.5pt},
+  tick label style={font=\footnotesize\sffamily, color=ink},
+  label style={font=\small, color=ink},
+  legend style={at={(0.97,0.96)}, anchor=north east, draw=graphite, fill=white,
+                font=\footnotesize, inner sep=4pt}
+]
+% 参数：a=0.04, c=0.008, b=0.0286
+% x(s) = exp(-0.04*s)
+\addplot[domain=0:120, samples=140, ink, line width=0.95pt] {exp(-0.04*x)};
+\addlegendentry{实证分量 $x(s) = e^{-as}$}
+
+% y(s) = (0.0286/0.032)*(exp(-0.008*s) - exp(-0.04*s))
+\addplot[domain=0:120, samples=140, graphite, dashed, line width=0.95pt]
+  {0.89375*(exp(-0.008*x) - exp(-0.04*x))};
+\addlegendentry{叙事分量 $y(s) = \frac{b}{a-c}(e^{-cs}-e^{-as})$}
+
+% 总模长 sqrt(x^2 + y^2)
+\addplot[domain=0:120, samples=140, pencil, dotted, line width=0.95pt]
+  {sqrt(exp(-0.08*x) + (0.89375*(exp(-0.008*x) - exp(-0.04*x)))^2)};
+\addlegendentry{总权重模长 $\|\mathbf{w}(s)\|$（满足增生，单调不增）}
+
+% 峰值标注
+\addplot[only marks, mark=*, mark size=2.2pt, graphite] coordinates {(50.3, 0.479)};
+\draw[rulegrey, dotted, line width=0.5pt] (axis cs:50.3,0) -- (axis cs:50.3,0.479);
+\node[font=\scriptsize\sffamily, color=graphite, anchor=south west] at (axis cs:51.5,0.49) {叙事峰值 $s_*\approx 50.3,\; y_{\max}\approx 0.48$};
+\end{axis}
+\end{tikzpicture}
+\caption{二维约化增生非正规算符下的实证衰减、叙事瞬态隆起与总模长演化}
+\label{fig:ch4-nonnormal}
+\figsource{据式 \eqref{eq:ch4-2dsol} 绘制（示意参数 $a=0.04\;\mathrm{yr}^{-1}$、$c=0.008\;\mathrm{yr}^{-1}$、$b=0.0286\;\mathrm{yr}^{-1}$，满足 $b/(2\sqrt{ac})=0.80 \le 1$）。}
+\end{figure}
+
+把 $t_* \approx 50$ 年对照 1969 年登月工程的时间轴，会发现一个令人毛骨悚然的巧合：在 2010 年代末至 2020 年代初（恰在登月五十周年上下），严肃学术档案的调阅率已跌至初始值的 13\% 左右，而关于登月的阴谋论、都市传说与通俗演绎恰恰站上了半个世纪以来的相对高位。需要谨慎界定的是，式 \eqref{eq:ch4-2dsol} 描述的是个体认知权重的动力学演化，它为异常史实向故事转化提供了认知基础；至于某部具体史诗或流行文艺作品在社会层面上的广泛传播，则还须叠加人际讲述与商业再创作形成的正向叙事输入，即外源输入 $\mathbf{S}(t)$ 在 $\mathcal{H}_{\mathrm{myth}}$ 上的投影分量 $\mathbf{S}_{\mathrm{myth}}(t) \equiv P_{\mathrm{myth}}\mathbf{S}(t)$。
+
+\section{本章限度}
+
+希尔伯特空间线性唯象方程 \eqref{eq:ch4-evolution} 仅适用于工作记忆的非饱和区；若某人在外部反复刺激下对某件事产生饱和执念，高阶非线性截断将取代线性近似。此外，上述全部推导均默认研究对象是处于正常新陈代谢与认知更新中的活体生命。如果把这套方程推向两个极端物理边界（一个是不再发生任何变化的完全静止态，另一个是远在 38.4 万公里之外的地外空间），方程是否依然有效，便成为决定其普适性的关键检验。下一章将以这两类极限检验为试金石。

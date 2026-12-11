@@ -11,8 +11,9 @@
 % ---- 页眉用的书名（基座读 \volumetitle） ----
 \renewcommand{\volumetitle}{记忆消除场通论}
 
-% ---- 方程按章编号（(1.1)、(4.2)），配合基础物理与数理专著体例 ----
+% ---- 方程与定理按阿拉伯章号编号（(1.1)、定义 4.1），配合数理专著体例 ----
 \numberwithin{equation}{chapter}
+\renewcommand{\theequation}{\arabic{chapter}.\arabic{equation}}
 
 % ---- 章首小序 ----------------------------------------------------
 % 用法：\kaishou{两三行的提要}，紧接在 \epigraphbox 之后、第一节之前。
@@ -28,7 +29,7 @@
 
 % ---- 数理专著专用定义／命题／注记环境（克制灰阶，契合丛书单色版式） ----
 \newcounter{fielddef}[chapter]
-\renewcommand{\thefielddef}{\thechapter.\arabic{fielddef}}
+\renewcommand{\thefielddef}{\arabic{chapter}.\arabic{fielddef}}
 \newenvironment{fielddef}[1][]{%
   \refstepcounter{fielddef}%
   \par\vspace{2.5mm}\noindent
@@ -36,7 +37,7 @@
 }{\par\vspace{2mm}}
 
 \newcounter{fieldprop}[chapter]
-\renewcommand{\thefieldprop}{\thechapter.\arabic{fieldprop}}
+\renewcommand{\thefieldprop}{\arabic{chapter}.\arabic{fieldprop}}
 \newenvironment{fieldprop}[1][]{%
   \refstepcounter{fieldprop}%
   \par\vspace{2.5mm}\noindent

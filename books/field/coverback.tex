@@ -1,0 +1,88 @@
+% ============================ 封底 ============================
+\newcommand{\backart}{%
+\begin{tikzpicture}[remember picture, overlay]
+  \fill[coverbg] (current page.north west) rectangle (current page.south east);
+
+  \draw[cv55, line width=0.7pt]
+    ([xshift=10mm,yshift=-10mm]current page.north west)
+    rectangle ([xshift=-10mm,yshift=10mm]current page.south east);
+  \draw[cv32, line width=0.3pt]
+    ([xshift=12.4mm,yshift=-12.4mm]current page.north west)
+    rectangle ([xshift=-12.4mm,yshift=12.4mm]current page.south east);
+
+  \node[anchor=north, text=cv60, align=center]
+    at ([yshift=-18mm]current page.north)
+    {\sffamily\fontsize{6.4pt}{9pt}\selectfont
+     \addfontfeatures{LetterSpace=6}
+     VFS FOUNDATION PRESS · GENÈVE};
+
+  \draw[cv32, line width=0.35pt]
+    ([xshift=-58mm,yshift=-25mm]current page.north east) --
+    ([xshift=58mm,yshift=-25mm]current page.north west);
+
+  % 引文
+  \node[anchor=north, text=cv82, align=center]
+    at ([yshift=-40mm]current page.north)
+    {\fontsize{10.5pt}{18pt}\selectfont
+     “纸面完好，读者退场。”\\[4pt]
+      它不烧毁任何一页书，只是让翻开那一页的人觉得无关紧要。};
+
+  \node[anchor=north, text=cv60, align=center]
+    at ([yshift=-76mm]current page.north)
+    {\sffamily\fontsize{7.2pt}{10pt}\selectfont ——本书著者自序};
+
+  \draw[cv30, line width=0.3pt]
+    ([xshift=-34mm,yshift=-84mm]current page.north east) --
+    ([xshift=34mm,yshift=-84mm]current page.north west);
+
+  % 内容简介
+  \node[anchor=north, text=cv72, align=justify, text width=132mm,
+        font=\fontsize{7.6pt}{13.4pt}\selectfont]
+    at ([yshift=-92mm]current page.north)
+    {\textbf{\color{cv88}内容简介}\\[5pt]
+     安提基特拉机械在海底沉睡了两千年，阿基米德重抄本在修道院被刮去改抄祷文，二十世纪中叶以来大批公开巡展的科研样品与国际档案在无人下令封锁的条件下悄然退出学界视野。纸张、金属与磁带并未损毁，发生衰减的只是活体对它们的重视与归类判断。\\[4pt]
+     本书承接索科洛夫《记忆消除场的文献学后果》（2019）之实证统计与卡尔达舍夫早年沉晦手稿，汇集跨越欧亚、地中海、极地冰芯与现代文献计量学的公开样本，在微观机制留白的唯象立场下，启发式建立驻留场单向棘轮方程与希尔伯特空间增生非正规算符权重模型，给出四档操作性相对场强标度，并完成与宏观注意力坍缩方程的经验闭合。\\[4pt]
+     全书八章并附数学推导与算符分析附录，既检验了动态活性依赖、信息形态识别与通量重分布等普遍物理边界，也如实划定了本理论止步于地月尺度的经验限度。};
+
+  % 学术简评
+  \node[anchor=north, text=cv60, align=center]
+    at ([yshift=-162mm]current page.north)
+    {\fontsize{7.4pt}{13pt}\selectfont\itshape
+     “若承认其基本假设，则每一项算符性质均无懈可击；而这正是令人不安之处。”\\[3pt]
+     \upshape ——《国际计量文献学评论》2024 年试刊号};
+
+  % 底部：ISBN、条码、定价
+  \draw[cv32, line width=0.3pt]
+    ([xshift=-58mm,yshift=38mm]current page.south east) --
+    ([xshift=58mm,yshift=38mm]current page.south west);
+
+  \node[anchor=south west, text=cv88, align=left]
+    at ([xshift=18mm,yshift=20mm]current page.south west)
+    {\fontsize{8.2pt}{12pt}\selectfont 定价：38.00 CHF（158.00 元）};
+
+  \node[anchor=south east, text=cv60, align=right]
+    at ([xshift=-18mm,yshift=20mm]current page.south east)
+    {\sffamily\fontsize{7pt}{10pt}\selectfont ISBN 978-2-940718-01-6};
+
+  % 小条码（真实 EAN-13 图案，ISBN 978-2-940718-01-6）
+  \begin{scope}[shift={([xshift=-52mm,yshift=25mm]current page.south east)}]
+    \fill[white] (0,0) rectangle (34mm,13mm);
+    \begin{scope}[shift={(2.7mm,4.2mm)}]
+      \EANthirteenFD{0.30mm}{6.4mm}
+    \end{scope}
+    \node[text=ink, font=\sffamily\fontsize{3.2pt}{4pt}\selectfont, anchor=base]
+      at (1.6mm,2.9mm) {9};
+    \node[text=ink, font=\sffamily\fontsize{3.2pt}{4pt}\selectfont, anchor=base]
+      at (9.9mm,2.9mm) {782940};
+    \node[text=ink, font=\sffamily\fontsize{3.2pt}{4pt}\selectfont, anchor=base]
+      at (24.0mm,2.9mm) {718016};
+    \node[text=ink, font=\sffamily\fontsize{3.0pt}{3.6pt}\selectfont, anchor=base]
+      at (17mm,12.1mm) {ISBN 978-2-940718-01-6};
+  \end{scope}
+
+\end{tikzpicture}}
+
+\clearpage
+\thispagestyle{empty}
+\AddToShipoutPictureBG*{\backart}
+\null

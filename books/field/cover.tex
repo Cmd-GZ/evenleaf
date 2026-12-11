@@ -1,0 +1,125 @@
+% ============================ 封面 ============================
+% 说明：全部采用实色（不使用透明度），以保证 xdvipdfmx 输出稳定。
+\definecolor{cv55}{HTML}{8A8780}
+\definecolor{cv32}{HTML}{5B5A58}
+\definecolor{cv30}{HTML}{575655}
+\definecolor{cv60}{HTML}{949189}
+\definecolor{cv82}{HTML}{C1BCB0}
+\definecolor{cv88}{HTML}{CDC7BA}
+\definecolor{cv72}{HTML}{ADA89E}
+\definecolor{cv58}{HTML}{908D86}
+\definecolor{cv50}{HTML}{807E78}
+
+\newcommand{\coverart}{%
+\begin{tikzpicture}[remember picture, overlay]
+  \fill[coverbg] (current page.north west) rectangle (current page.south east);
+
+  % 外框：双线
+  \draw[cv55, line width=0.7pt]
+    ([xshift=10mm,yshift=-10mm]current page.north west)
+    rectangle ([xshift=-10mm,yshift=10mm]current page.south east);
+  \draw[cv32, line width=0.3pt]
+    ([xshift=12.4mm,yshift=-12.4mm]current page.north west)
+    rectangle ([xshift=-12.4mm,yshift=12.4mm]current page.south east);
+
+  % 装饰：希尔伯特空间二维约化轨迹（实证衰减与叙事瞬态隆起）
+  \begin{scope}[shift={([yshift=105mm]current page.south)}]
+    % 同心等模长虚线弧
+    \foreach \r in {8, 15, 22, 29}{
+      \draw[cv30, line width=0.25pt, dash pattern=on 1.4pt off 1.4pt]
+        (-16mm,-13mm) ++(0:\r mm) arc (0:90:\r mm);
+    }
+    % 正交坐标轴
+    \draw[cv55, line width=0.45pt, -{Stealth[length=4pt]}]
+      (-16mm,-13mm) -- (18mm,-13mm);
+    \draw[cv55, line width=0.45pt, -{Stealth[length=4pt]}]
+      (-16mm,-13mm) -- (-16mm,20mm);
+    \node[cv60, font=\sffamily\tiny, anchor=west] at (18.5mm,-13mm) {$\mathcal{H}_{\mathrm{fact}}$};
+    \node[cv60, font=\sffamily\tiny, anchor=south] at (-16mm,20.5mm) {$\mathcal{H}_{\mathrm{myth}}$};
+    % 初始纯实证向量 w(0)
+    \draw[cv88, line width=0.65pt, -{Stealth[length=4.5pt]}]
+      (-16mm,-13mm) -- (13mm,-13mm);
+    \fill[cv88] (13mm,-13mm) circle (0.7pt);
+    % 非正规算符演化轨迹：水平收缩、竖直先隆起后衰减至原点
+    \draw[cv82, line width=0.75pt]
+      (13mm,-13mm)
+      .. controls (10mm,-2mm) and (1mm,6mm) .. (-7mm,3mm)
+      .. controls (-13mm,0.5mm) and (-15.4mm,-6.5mm) .. (-16mm,-13mm);
+    % 轨迹中间态向量示意
+    \draw[cv58, line width=0.4pt, dash pattern=on 1.8pt off 1.2pt, -{Stealth[length=3.5pt]}]
+      (-16mm,-13mm) -- (-4.5mm,3.4mm);
+    \fill[cv82] (-4.5mm,3.4mm) circle (0.75pt);
+    % 底部极简数理标尺
+    \node[cv32, font=\sffamily\tiny, anchor=north, align=center]
+      at (0,-17.5mm) {$\mathcal{H} = \mathcal{H}_{\mathrm{fact}} \oplus \mathcal{H}_{\mathrm{myth}}$\ \ ·\ \ $\mathbf{w}(t) = e^{-s(t)\mathcal{A}}\mathbf{w}(0)$};
+  \end{scope}
+
+  % ---- 顶部：丛书名 ----
+  \node[anchor=north, text=cv60, align=center]
+    at ([yshift=-16mm]current page.north)
+    {\sffamily\fontsize{6.4pt}{9pt}\selectfont
+     \addfontfeatures{LetterSpace=12}
+     HETERODOX SOURCES AND CIVILIZATION ORIGINS};
+
+  \node[anchor=north, text=cv88, align=center]
+    at ([yshift=-22.5mm]current page.north)
+    {\sffamily\fontsize{8.2pt}{11pt}\selectfont
+     《异端史料与文明起源重构丛书》};
+
+  \draw[cv32, line width=0.35pt]
+    ([xshift=-62mm,yshift=-30mm]current page.north east) --
+    ([xshift=62mm,yshift=-30mm]current page.north west);
+
+  % ---- 中部：书名 ----
+  \node[anchor=center, text=coverink, align=center]
+    at ([yshift=186mm]current page.south)
+    {\fontsize{32pt}{40pt}\selectfont\bfseries
+     记忆消除场通论};
+
+  \draw[cv32, line width=0.3pt]
+    ([xshift=-42mm,yshift=168mm]current page.south) --
+    ([xshift=42mm,yshift=168mm]current page.south);
+
+  \node[anchor=north, text=cv60, align=center, text width=136mm]
+    at ([yshift=163mm]current page.south)
+    {\itshape\fontsize{8.2pt}{12.4pt}\selectfont
+     \addfontfeatures{LetterSpace=1.8}
+     GENERAL THEORY OF THE MEMORY-ERASURE FIELD\\[2pt]
+     A Phenomenological and Bibliometric Inquiry};
+
+  % ---- 下部：作者（中文原著，无译者层） ----
+  \node[anchor=south, text=cv88, align=center]
+    at ([yshift=58mm]current page.south)
+    {\fontsize{11.5pt}{15pt}\selectfont
+     李\hspace{0.35em}文\hspace{0.35em}亚\ \ 著};
+
+  \node[anchor=south, text=cv58, align=center]
+    at ([yshift=50mm]current page.south)
+    {\sffamily\fontsize{7.2pt}{9pt}\selectfont
+     \addfontfeatures{LetterSpace=6}
+     LI WENYA};
+
+  % 出版者徽记（单枚 VFS，基金会日内瓦出版部直刊）
+  \node[anchor=south, text=cv72, align=center]
+    at ([yshift=32mm]current page.south)
+    {\begin{tikzpicture}[baseline=0pt]
+       \draw[cv50, line width=0.5pt] (-4.4mm,-3.8mm) rectangle (4.4mm,3.8mm);
+       \draw[cv32, line width=0.25pt] (-5.2mm,-4.6mm) rectangle (5.2mm,4.6mm);
+       \node[text=cv82, font=\sffamily\fontsize{6pt}{6.4pt}\selectfont] at (0,0) {VFS};
+     \end{tikzpicture}};
+
+  \node[anchor=south, text=coverink, align=center]
+    at ([yshift=24mm]current page.south)
+    {\sffamily\fontsize{7.4pt}{10.2pt}\selectfont
+     VFS 基金会出版部\ \ ·\ \ 日内瓦};
+
+  \node[anchor=south, text=cv60, align=center]
+    at ([yshift=16.5mm]current page.south)
+    {\sffamily\fontsize{6.6pt}{9pt}\selectfont VFS FOUNDATION PRESS, GENEVA\ \ ·\ \ 2024 年第 1 版};
+\end{tikzpicture}}
+
+\clearpage
+\thispagestyle{empty}
+\AddToShipoutPictureBG*{\coverart}
+\null
+\clearpage
