@@ -18,7 +18,7 @@
 
 | 书名 | 著者／辑校 | 译者 | 状态 | 成品 |
 |---|---|---|---|---|
-| **月之都——〈广寒宫残简〉辑佚与考释** | ［俄］巴兰尼科夫 辑校 | 李文亚、张建国 | 已成书，80 页（2024 年 9 月） | [PDF](https://github.com/Cmd-GZ/evenleaf/releases/latest/download/guanghan.pdf) |
+| **月之都——〈广寒宫残简〉辑佚与考释** | ［俄］巴兰尼科夫 辑校 | 李文亚、张建国 | 已成书，79 页（2024 年 9 月） | [PDF](https://github.com/Cmd-GZ/evenleaf/releases/latest/download/guanghan.pdf) |
 | **月之都——记一个不想变化的文明** | ［日］太田顺也 | 孙笑川、李文亚 | 已成书，106 页，十二章（2024 年 12 月） | [PDF](https://github.com/Cmd-GZ/evenleaf/releases/latest/download/mooncity.pdf) |
 | **战争的雷霆——记一种可能的中国历史**（新编待重写） | ［俄］巴兰尼科夫 | 李文亚、张建国 | 旧版留档，68 页（新编发行时间待定） | [PDF](https://github.com/Cmd-GZ/evenleaf/releases/latest/download/warthunder.pdf) |
 
