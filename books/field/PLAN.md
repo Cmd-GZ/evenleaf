@@ -71,6 +71,6 @@
 |---|---|---|
 | 项目硬设定与规划 | `SETTING.md`、`PLAN.md` | 已定稿（李文亚中文原著、VFS 日内瓦出版部） |
 | 专用版式与条码宏 | `preamble.tex` | 已定稿（含 `978-2-940718-01-6` 实算 EAN-13） |
-| 封面／前置页／构建脚本 | `cover.tex`、`frontmatter.tex`、`main.tex`、`build.sh` | 已成稿并核定 79 页（4.94 印张、87 千字） |
+| 封面／前置页／构建脚本 | `cover.tex`、`frontmatter.tex`、`main.tex`、`build.sh` | 已成稿并核定 81 页（5.06 印张、89 千字） |
 | 正文（自序 + 导论 + 第一至八章） | `foreword.tex`、`intro.tex`、`ch1.tex`—`ch8.tex` | 已成稿（6 幅 `pgfplots` 图版、0 Overfull） |
 | 后置页（三附录 + 索引 + 封底） | `backmatter.tex`、`coverback.tex` | 已成稿（索引经 `build-index.py` 校验 0 漂移） |

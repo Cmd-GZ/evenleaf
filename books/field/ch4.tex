@@ -17,6 +17,12 @@
 
 \section{希尔伯特空间模型与累计有效场蚀暴露量}
 
+在物理机制层面，决定一条记忆认知权重如何随时间演化的要素共有三项：其一为个体体内承载的驻留场水位 $R_i(t)$；其二为刻画对象体质、生命活性及该条信息编码形态对场蚀敏感度的无量纲「有效耦合响应」$\chi(t)$（常态常人明文记忆中位值定标为 $\chi = 1$）；其三为翻阅原始档案、重读实体专著、持续社会实践或人际讲述所注入的「外源认知输入」$\mathbf{S}(t)$。若无外部复读强化，决定记忆场蚀深度的关键量是场强与敏感度随时间的积分总量（「累计有效场蚀暴露量」），即高场强短期暴露与低场强长期暴露在同等累计暴露量下产生相同效果。
+
+\begin{fieldrem}
+下文至第三节以无穷维希尔伯特空间与非正规算符将上述权重演化严格形式化；仅关注物理结论的读者可略过算符构造，直接阅读第三节命题 \ref{prop:ch4-fate} 的三条定性结论、其后的文字解释以及第四节图 \ref{fig:ch4-nonnormal} 的二维算例。
+\end{fieldrem}
+
 要将上述几何直观转化为严密的数学方程，立刻面临一个维度选择难题：人脑对记忆的理解归类方向绝不止「真与假」一根直线，严肃史实、民间寓言、文学隐喻、宗教象征、阴谋论、行政杂务乃至个人梦境在语义空间里彼此交织，根本不存在一个先验的有限基维数 $N$。因此，作为唯象建模假设，笔者不强行指定有限维数，而是将每条记忆 $m$ 在个体 $i$ 认知中的评价权重表征为可分实希尔伯特空间 $\mathcal{H}$（配备内积 $\langle \cdot, \cdot \rangle$ 与诱导范数 $\|\cdot\|$）中的状态向量 $\mathbf{w}_m(t) \in \mathcal{H}$。
 
 在 $\mathcal{H}$ 中取闭子空间 $\mathcal{H}_{\mathrm{fact}}$ 表征「严肃实证子空间」，取其正交补 $\mathcal{H}_{\mathrm{myth}} = \mathcal{H}_{\mathrm{fact}}^\perp$ 表征「非严肃／叙事虚构子空间」，作正交直和分解：
@@ -82,6 +88,7 @@ s(t) \equiv \int_{t_0}^{t} \chi(u)\,R_i(u)\,du
 由此可严格导出以下命题（完整泛函证明与 Sylvester 算符方程相似对角化见附录一）：
 
 \begin{fieldprop}[场蚀算符的动力学归宿]
+\label{prop:ch4-fate}
 在无外源输入（$\mathbf{S} \equiv \mathbf{0}$）且条件 \eqref{eq:ch4-spec}、\eqref{eq:ch4-accretive} 成立时，式 \eqref{eq:ch4-evolution} 的解具有三条性质：
 \begin{enumerate}[leftmargin=2em, itemsep=2pt, topsep=2pt]
 \item 总模长单调不增且长期归零：对任意 $\mathbf{w} \in \mathcal{H}$ 有 $\langle \mathcal{A}\mathbf{w}, \mathbf{w} \rangle \ge 0$，故 $\frac{d}{dt}\|\mathbf{w}_m\|^2 \le 0$，总重要度绝不因场蚀本身而增大；当 $s(t) \to \infty$ 时 $\lim_{t\to\infty}\|\mathbf{w}_m(t)\| = 0$。块下三角的零块保证 $\mathcal{H}_{\mathrm{myth}}$ 为 $\mathcal{A}$ 的不变子空间，叙事分量永不自发回流至实证子空间；纯正实谱 $\sigma(\mathcal{A}) = \sigma(\mathcal{A}_{11}) \cup \sigma(\mathcal{A}_{22}) \subset (0, +\infty)$ 亦排除振荡。

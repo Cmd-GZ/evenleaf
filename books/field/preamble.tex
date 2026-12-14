@@ -44,6 +44,18 @@
   {\sffamily\small 命题 \thefieldprop\if\relax\detokenize{#1}\relax\else（#1）\fi}\quad
 }{\par\vspace{2mm}}
 
+\usepackage{amsthm}
+\renewcommand{\proofname}{\sffamily\small 证明}
+\renewcommand{\qedsymbol}{$\square$}
+
+\newcounter{appthm}
+\renewcommand{\theappthm}{A.\arabic{appthm}}
+\newenvironment{appthm}[2][定理]{%
+  \refstepcounter{appthm}%
+  \par\vspace{3mm}\noindent
+  {\sffamily\small #1 \theappthm\if\relax\detokenize{#2}\relax\else（#2）\fi}\quad
+}{\par\vspace{1.5mm}}
+
 \newenvironment{fieldrem}{%
   \par\vspace{1.5mm}\noindent
   {\sffamily\small\color{graphite}注记}\quad\small\color{graphite}%
