@@ -94,7 +94,11 @@ s(t) \equiv \int_{t_0}^{t} \chi(u)\,R_i(u)\,du
 \item 总模长单调不增且长期归零：对任意 $\mathbf{w} \in \mathcal{H}$ 有 $\langle \mathcal{A}\mathbf{w}, \mathbf{w} \rangle \ge 0$，故 $\frac{d}{dt}\|\mathbf{w}_m\|^2 \le 0$，总重要度绝不因场蚀本身而增大；当 $s(t) \to \infty$ 时 $\lim_{t\to\infty}\|\mathbf{w}_m(t)\| = 0$。块下三角的零块保证 $\mathcal{H}_{\mathrm{myth}}$ 为 $\mathcal{A}$ 的不变子空间，叙事分量永不自发回流至实证子空间；纯正实谱 $\sigma(\mathcal{A}) = \sigma(\mathcal{A}_{11}) \cup \sigma(\mathcal{A}_{22}) \subset (0, +\infty)$ 亦排除振荡。
 \item 实证分量指数衰减与两类归宿：对任意实证投影非零的记忆，只要 $\chi R_i > 0$，就有
 \begin{equation}
-\frac{d}{dt}\|P_{\mathrm{fact}}\mathbf{w}_m\|^2 = -2\chi R_i \langle \mathcal{A}_{11}P_{\mathrm{fact}}\mathbf{w}_m,\, P_{\mathrm{fact}}\mathbf{w}_m \rangle \le -2\chi\alpha_{\mathrm{fact}}R_i\|P_{\mathrm{fact}}\mathbf{w}_m\|^2
+\begin{aligned}
+\frac{d}{dt}\|P_{\mathrm{fact}}\mathbf{w}_m\|^2
+&= -2\chi R_i \langle \mathcal{A}_{11}P_{\mathrm{fact}}\mathbf{w}_m,\, P_{\mathrm{fact}}\mathbf{w}_m \rangle \\
+&\le -2\chi\alpha_{\mathrm{fact}}R_i\|P_{\mathrm{fact}}\mathbf{w}_m\|^2
+\end{aligned}
 \label{eq:ch4-factdecay}
 \end{equation}
 因此实证权重严格单调衰减。若耦合 $\mathcal{B}$ 激活了非零慢衰减叙事模态（且不与初始叙事分量精确抵消，精确判据见附录一 Sylvester 方程），则实证占比 $\|P_{\mathrm{fact}}\mathbf{w}_m\| / \|\mathbf{w}_m\| \to 0$，方向不可逆倒向 $\mathcal{H}_{\mathrm{myth}}$；若实证分量在其演化过程中始终处于无耦合模态，则仅发生单纯淡忘而不显著故事化。
