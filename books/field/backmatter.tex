@@ -44,7 +44,11 @@
 \frac{d}{ds}\|\mathbf{w}(s)\|^2 = 2\left\langle \frac{d\mathbf{w}}{ds}, \mathbf{w} \right\rangle = -2\langle \mathcal{A}\mathbf{w}(s), \mathbf{w}(s) \rangle \le 0
 \label{eq:app-monotone}
 \end{equation}
-故 $\|\mathbf{w}(s)\|$ 单调不增。又因 $\mathcal{A}$ 呈块下三角结构，其谱满足 $\sigma(\mathcal{A}) = \sigma(\mathcal{A}_{11}) \cup \sigma(\mathcal{A}_{22}) \subset [\alpha_{\mathrm{myth}}, +\infty)$，谱下界严格为正。由 Gelfand 谱半径公式及有界算符半群的指数稳定性，对任意 $\varepsilon \in (0, \alpha_{\mathrm{myth}})$ 均存在常数 $M_\varepsilon \ge 1$ 使 $\|e^{-s\mathcal{A}}\| \le M_\varepsilon e^{-(\alpha_{\mathrm{myth}} - \varepsilon)s}$，于是当 $s \to +\infty$ 时必有 $\|\mathbf{w}(s)\| \to 0$。
+故 $\|\mathbf{w}(s)\|$ 单调不增。又因 $\mathcal{A}_{11}$ 与 $\mathcal{A}_{22}$ 为有界自伴严格正定算符，令 $m \equiv \min(\alpha_{\mathrm{fact}}, \alpha_{\mathrm{myth}}) > 0$，则 $\|e^{-s\mathcal{A}_{11}}\| \le e^{-ms}$ 且 $\|e^{-s\mathcal{A}_{22}}\| \le e^{-ms}$。由分块 Duhamel 展开，$e^{-s\mathcal{A}}$ 的下左块满足
+\begin{equation}
+\left\|\int_{0}^{s} e^{-(s-u)\mathcal{A}_{22}}\,\mathcal{B}\,e^{-u\mathcal{A}_{11}}\,du\right\| \le s\,\|\mathcal{B}\|\,e^{-ms}
+\end{equation}
+由此直接得 $\|e^{-s\mathcal{A}}\| \le \bigl(1 + s\|\mathcal{B}\|\bigr)e^{-ms}$（在复化谱意义下亦有 $\sigma(\mathcal{A}) = \sigma(\mathcal{A}_{11}) \cup \sigma(\mathcal{A}_{22}) \subset [m, +\infty)$，由 Gelfand 谱半径公式亦得任意 $\varepsilon \in (0, m)$ 对应常数 $M_\varepsilon \ge 1$ 使 $\|e^{-s\mathcal{A}}\| \le M_\varepsilon e^{-(m-\varepsilon)s}$），于是当 $s \to +\infty$ 时必有 $\|\mathbf{w}(s)\| \to 0$。
 \end{proof}
 
 \section*{二、Sylvester 算符方程、相似对角化与长期故事化充要条件}
@@ -92,9 +96,9 @@ y(s) &= e^{-s\mathcal{A}_{22}}(y_0 + Xx_0) - X e^{-s\mathcal{A}_{11}}x_0
 \end{proof}
 
 \begin{appthm}[推论]{长期故事化与纯淡忘的充要判据}
-在定理 A.2 条件下：
+在定理 A.2 条件下，设初态非零（$\mathbf{w}_0 = (x_0, y_0)^\top \neq \mathbf{0}$）：
 \begin{enumerate}[leftmargin=2em, itemsep=2pt, topsep=2pt]
-\item 当且仅当 $y_0 + Xx_0 \neq 0$ 时，慢衰减叙事分量渐近主导，实证占比满足 $\|x(s)\| / \|\mathbf{w}(s)\| = O\bigl(e^{-(\alpha_{\mathrm{fact}} - \beta_{\mathrm{myth}})s}\bigr) \to 0$，方向不可逆地倒向 $\mathcal{H}_{\mathrm{myth}}$；
+\item 当且仅当 $y_0 + Xx_0 \neq 0$ 时，慢衰减叙事分量渐近主导，实证占比满足 $\|x(s)\| / \|\mathbf{w}(s)\| = O\bigl(e^{-(\alpha_{\mathrm{fact}} - \beta_{\mathrm{myth}})s}\bigr) \to 0$，方向最终倒向 $\mathcal{H}_{\mathrm{myth}}$；
 \item 对初始纯实证记忆（$y_0 = 0$），其在整个演化过程中始终不激活叙事分量（$y(s) \equiv 0$）的充要条件是 $x_0$ 落入包含于 $\ker(\mathcal{B})$ 中的最大 $\mathcal{A}_{11}$-不变子空间
 \begin{equation}
 \mathcal{N} = \bigcap_{s \ge 0} \ker\!\left(\mathcal{B}e^{-s\mathcal{A}_{11}}\right)
@@ -104,7 +108,7 @@ y(s) &= e^{-s\mathcal{A}_{22}}(y_0 + Xx_0) - X e^{-s\mathcal{A}_{11}}x_0
 \end{appthm}
 
 \begin{proof}
-由式 \eqref{eq:app-closedform}，一方面恒有 $\|e^{-s\mathcal{A}_{11}}x_0\| \le e^{-\alpha_{\mathrm{fact}}s}\|x_0\|$；另一方面，对任意非零向量 $v \in \mathcal{H}_{\mathrm{myth}}$，由自伴谱定理有 $\|e^{-s\mathcal{A}_{22}}v\| \ge e^{-\beta_{\mathrm{myth}}s}\|v\|$。当 $y_0 + Xx_0 \neq 0$ 时，因 $\alpha_{\mathrm{fact}} > \beta_{\mathrm{myth}}$，慢衰减主项 $e^{-s\mathcal{A}_{22}}(y_0 + Xx_0)$ 渐近压倒快衰减项，遂得 $\|x(s)\| / \|\mathbf{w}(s)\| = O\bigl(e^{-(\alpha_{\mathrm{fact}} - \beta_{\mathrm{myth}})s}\bigr) \to 0$。反之，若 $y_0 + Xx_0 = 0$，则 $y(s) = -Xe^{-s\mathcal{A}_{11}}x_0$ 与 $x(s)$ 同速衰减，实证占比满足 $\|x(s)\| / \|\mathbf{w}(s)\| \ge (1 + \|X\|^2)^{-1/2} > 0$，不趋于零。对于第二条，当 $y_0 = 0$ 时由 Duhamel 公式有 $y(s) = \int_0^s e^{-(s-u)\mathcal{A}_{22}}\mathcal{B}e^{-u\mathcal{A}_{11}}x_0\,du$；故 $y(s) \equiv 0$ 当且仅当对一切 $u \ge 0$ 恒有 $\mathcal{B}e^{-u\mathcal{A}_{11}}x_0 = 0$，即 $x_0 \in \mathcal{N}$（此时亦有 $Xx_0 = 0$）。
+由式 \eqref{eq:app-closedform}，一方面恒有 $\|e^{-s\mathcal{A}_{11}}x_0\| \le e^{-\alpha_{\mathrm{fact}}s}\|x_0\|$；另一方面，对任意非零向量 $v \in \mathcal{H}_{\mathrm{myth}}$，由自伴谱定理有 $\|e^{-s\mathcal{A}_{22}}v\| \ge e^{-\beta_{\mathrm{myth}}s}\|v\|$。当 $y_0 + Xx_0 \neq 0$ 时，因 $\alpha_{\mathrm{fact}} > \beta_{\mathrm{myth}}$，慢衰减主项 $e^{-s\mathcal{A}_{22}}(y_0 + Xx_0)$ 渐近压倒快衰减项，遂得 $\|x(s)\| / \|\mathbf{w}(s)\| = O\bigl(e^{-(\alpha_{\mathrm{fact}} - \beta_{\mathrm{myth}})s}\bigr) \to 0$。反之，若 $y_0 + Xx_0 = 0$，则 $y(s) = -Xe^{-s\mathcal{A}_{11}}x_0$ 满足 $\|y(s)\| \le \|X\|\,\|x(s)\|$（此时因 $\mathbf{w}_0 \neq \mathbf{0}$ 必有 $x_0 \neq 0$），故实证占比满足 $\|x(s)\| / \|\mathbf{w}(s)\| \ge (1 + \|X\|^2)^{-1/2} > 0$，不趋于零（当 $y_0 = 0$、$x_0 \notin \mathcal{N}$ 但 $Xx_0 = 0$ 时，即给出短时激起叙事而长期实证占比保正的过渡情形）。对于第二条，当 $y_0 = 0$ 时由 Duhamel 公式有 $y(s) = \int_0^s e^{-(s-u)\mathcal{A}_{22}}\mathcal{B}e^{-u\mathcal{A}_{11}}x_0\,du$；充分性显然，必要性由 $y'(s)=\mathcal{B}x(s)-\mathcal{A}_{22}y(s)$ 及 $y(s)\equiv0$ 立得对一切 $u \ge 0$ 恒有 $\mathcal{B}e^{-u\mathcal{A}_{11}}x_0 = 0$，即 $x_0 \in \mathcal{N}$（此时亦有 $Xx_0 = 0$）。
 \end{proof}
 
 \section*{三、二维投影约化显式解与瞬态隆起峰值}
@@ -132,7 +136,7 @@ x(s) = e^{-as}, \qquad y(s) = \frac{b}{a - c}\bigl(e^{-cs} - e^{-as}\bigr)
 \section*{四、卡尔达舍夫偏微分方程的无量纲化与鞍结分岔分析}
 
 \begin{appthm}[命题]{空间均匀约化的双稳态与鞍结分岔}
-在空间均匀极限（$\nabla T \equiv \mathbf{0}$）与基础供能临界配置 $E_0 = E_{\mathrm{s}}$ 下，令无量纲存量 $u \equiv T / K \in [0, 1]$、无量纲时间 $\tilde{t} \equiv \gamma t$、无量纲场阻尼参数 $\mu \equiv \kappa R / \gamma$ 及常数 $u_0 \equiv E_{\mathrm{s}} / (\alpha K) > 0$，则正文卡尔达舍夫偏微分方程 \eqref{eq:ch2-compact} 化为
+在空间均匀极限（$\nabla T \equiv \mathbf{0}$，且所考察窄区间内承载上限 $K$、维生能耗 $E_{\mathrm{s}}$ 与各常系数冻结不变）与基础供能临界配置 $E_0 = E_{\mathrm{s}}$ 下，令无量纲存量 $u \equiv T / K \in [0, 1]$、无量纲时间 $\tilde{t} \equiv \gamma t$、无量纲场阻尼参数 $\mu \equiv \kappa R / \gamma$ 及常数 $u_0 \equiv E_{\mathrm{s}} / (\alpha K) > 0$，则正文卡尔达舍夫偏微分方程 \eqref{eq:ch2-compact} 化为
 \begin{equation}
 \frac{du}{d\tilde{t}} = f(u; \mu) \equiv u\left[(1 - u)\bigl(q(u) - \theta_{\mathrm{c}}\bigr) - \mu\,q(u)\right], \qquad q(u) = \frac{u}{u + u_0}
 \label{eq:app-nondim}
@@ -161,11 +165,11 @@ u_{\mathrm{sn}} = \sqrt{\frac{\theta_{\mathrm{c}} u_0}{1 - \theta_{\mathrm{c}}}}
 \begin{equation}
 \Lambda(u) = u\,q(u)\,\frac{d\mu}{du}
 \end{equation}
-因 $u\,q(u) > 0$，高技术上分支 $u \in (u_{\mathrm{sn}}, 1)$ 上有 $d\mu / du < 0 \implies \Lambda(u) < 0$（局部渐近稳定）；中间分支 $u \in (u_{\min}, u_{\mathrm{sn}})$ 上有 $d\mu / du > 0 \implies \Lambda(u) > 0$（不稳定分离门槛 $T^*_{\mathrm{crit}}$）。在吸收态 $u = 0$ 处，由 $q(0) = 0$ 直接求导得 $\Lambda(0) = -\theta_{\mathrm{c}} < 0$ 对一切 $\mu \ge 0$ 恒成立，故低技术吸收态始终局部稳定。由此在 $0 \le R < R_{\mathrm{sn}}$ 区间高、低两稳态并存，一旦 $R > R_{\mathrm{sn}}$ 则上分支消失、系统不可逆坠向 $u = 0$ 且呈现滞回效应。
+因 $u\,q(u) > 0$，高技术上分支 $u \in (u_{\mathrm{sn}}, 1]$ 上有 $d\mu / du < 0 \implies \Lambda(u) < 0$（局部渐近稳定）；中间分支 $u \in [u_{\min}, u_{\mathrm{sn}})$ 上有 $d\mu / du > 0 \implies \Lambda(u) > 0$（不稳定分离门槛 $T^*_{\mathrm{crit}}$）。在折点 $(u_{\mathrm{sn}}, \mu_{\mathrm{sn}})$ 处，$\partial f / \partial \mu = -u_{\mathrm{sn}}q(u_{\mathrm{sn}}) < 0$ 且 $\partial^2 f / \partial u^2 = u_{\mathrm{sn}}q(u_{\mathrm{sn}})\,\mu''(u_{\mathrm{sn}}) = -2\theta_{\mathrm{c}} u_0\,q(u_{\mathrm{sn}}) / u_{\mathrm{sn}}^2 < 0$，严格满足鞍结分岔非退化横截条件。在吸收态 $u = 0$ 处，由 $q(0) = 0$ 直接求导得 $\Lambda(0) = -\theta_{\mathrm{c}} < 0$ 对一切 $\mu \ge 0$ 恒成立，故低技术吸收态始终局部稳定。由此在 $0 \le R < R_{\mathrm{sn}}$ 区间高、低两稳态并存，一旦 $R > R_{\mathrm{sn}}$ 则上分支消失，系统滑向低技术稳态并呈现路径依赖与滞回效应。
 \end{proof}
 
 \begin{fieldrem}
-代入第二章图 \ref{fig:ch2-bifurcation} 所取示范参数（$K = 1,\;\gamma = 0.2\;\mathrm{yr}^{-1},\;\theta_{\mathrm{c}} = 0.25,\;\kappa = 0.008\;\mathrm{yr}^{-1},\;u_0 = 0.20$），由式 \eqref{eq:app-usn} 算得 $u_{\min} = 1/15 \approx 0.067$，$u_{\mathrm{sn}} = \sqrt{1/15} \approx 0.2582$，$\mu_{\mathrm{sn}} \approx 0.4127$，临界驻留场强 $R_{\mathrm{sn}} = 25 \times 0.4127 \approx 10.32$，与历史重启峰期平台（$R \in [10, 25]$）触发剧烈技术坍缩的观测边界精确契合。
+代入第二章图 \ref{fig:ch2-bifurcation} 所取示范参数（$K = 1,\;\gamma = 0.2\;\mathrm{yr}^{-1},\;\theta_{\mathrm{c}} = 0.25,\;\kappa = 0.008\;\mathrm{yr}^{-1},\;u_0 = 0.20$），由式 \eqref{eq:app-usn} 算得 $u_{\min} = 1/15 \approx 0.067$，$u_{\mathrm{sn}} = \sqrt{1/15} \approx 0.2582$，$\mu_{\mathrm{sn}} \approx 0.4127$，临界驻留场强 $R_{\mathrm{sn}} = 25 \times 0.4127 \approx 10.32$；不同社会的具体临界折点随其 $\beta$、$\gamma$ 与供能结构而异（详第八章数值算例）。
 \end{fieldrem}
 \endgroup
 
@@ -199,9 +203,9 @@ u_{\mathrm{sn}} = \sqrt{\frac{\theta_{\mathrm{c}} u_0}{1 - \theta_{\mathrm{c}}}}
 驻留场 & resident field & остаточное поле & 活体经单向棘轮锁定的体内场水位 $R_i(t)$ \\
 单向棘轮耦合 & one-way ratchet coupling & однонаправленная храповая связь & 刻画驻留场只升不降的不可逆滞回方程 \\
 有效耦合响应 & effective coupling response & эффективный отклик связи & 无量纲敏感度系数 $\chi(t)$ \\
-弱影响者 & weakly affected individual & слабо подверженный индивид & 生理上满足 $\chi < 1$ 的长周期耐受个体 \\
+弱影响者 & weakly affected individual & слабо подверженный индивид & 常态明文下 $\chi$ 持续显著偏低者（临床标准未定） \\
 场蚀算符 & field-erosion operator & оператор эрозии поля & 希尔伯特空间块下三角增生算符 $\mathcal{A}$ \\
-累计有效暴露量 & cumulative effective exposure & накопленная эффективная экспозиция & 无量纲化暴露积分 $s(t) = \int \chi R_i\,du$ \\
+累计有效暴露量 & cumulative effective exposure & накопленная эффективная экспозиция & 基准等效暴露时间积分 $s(t) = \int \chi R_i\,du$（年） \\
 实证子空间 & empirical subspace & эмпирическое подпространство & 希尔伯特空间严肃事实闭子空间 $\mathcal{H}_{\mathrm{fact}}$ \\
 叙事／虚构子空间 & narrative / mythic subspace & нарративно-мифическое подпространство & 正交补子空间 $\mathcal{H}_{\mathrm{myth}} = \mathcal{H}_{\mathrm{fact}}^\perp$ \\
 真实性归类偏转 & truth-classification deflection & смещение категоризации истинности & 权重方向由 $\mathcal{H}_{\mathrm{fact}}$ 向 $\mathcal{H}_{\mathrm{myth}}$ 偏转 \\
@@ -229,12 +233,14 @@ u_{\mathrm{sn}} = \sqrt{\frac{\theta_{\mathrm{c}} u_0}{1 - \theta_{\mathrm{c}}}}
 一、中外传世文献与科学史原典
 \par\vspace{1.5mm}
 \begin{list}{}{\leftmargin=1.8em \itemindent=-1.8em \topsep=0pt \parsep=1.4pt \itemsep=0pt}
-\item 《新唐书》（卷五十九《艺文志三》），中华书局 1975 年点校本。
+\item 《新唐书》（卷三十下《历六下》、卷五十九《艺文志三》），中华书局 1975 年点校本。
+\item 《资治通鉴》（卷二五九），中华书局 1956 年点校本。
 \item 《周易参同契》，《正统道藏》洞神部众术类本。
 \item 葛洪《抱朴子·内篇》，王明《抱朴子内篇校释》，中华书局 1985 年版。
-\item Vitruvius. \textit{De architectura} (Book II, Chapter 6), ed. and trans. F.\,Granger, Loeb Classical Library, London: Heinemann, 1931.
+\item Cicero. \textit{De re publica} (I.21--22) and \textit{De natura deorum} (II.88), Loeb Classical Library.
+\item Vitruvius. \textit{The Ten Books on Architecture} (\textit{De architectura}, II.6.1; V.12.2), trans. M.\,H.\,Morgan, Cambridge, MA: Harvard University Press, 1914.
 \item Oldenburg, H. (ed.). \textit{Philosophical Transactions of the Royal Society of London}, Vol.\,1, London, 1665--1666.
-\item Homer. \textit{Iliad}, trans. R.\,Lattimore, Chicago: University of Chicago Press, 1951.
+\item Homer. \textit{Iliad} and \textit{Odyssey}, trans. R.\,Lattimore, Chicago: University of Chicago Press, 1951 / 1967.
 \item George, A.\,R. \textit{The Babylonian Gilgamesh Epic: Introduction, Critical Edition and Cuneiform Texts}, Oxford: Oxford University Press, 2003（大英博物馆泥板 \texttt{K 3375} 参证）.
 \end{list}
 
@@ -245,13 +251,16 @@ u_{\mathrm{sn}} = \sqrt{\frac{\theta_{\mathrm{c}} u_0}{1 - \theta_{\mathrm{c}}}}
 \item Alley, R.\,B. \textit{The Younger Dryas cold interval as viewed from central Greenland}. Quaternary Science Reviews 19 (2000): 213--226.
 \item Anderson, P.\,W. \textit{More Is Different}. Science 177, No.\,4047 (1972): 393--396.
 \item EPICA Community Members. \textit{Eight glacial cycles from an Antarctic ice core}. Nature 429 (2004): 623--628.
+\item Finley, M.\,I. \textit{The World of Odysseus}, rev. ed. New York: Viking Press, 1978.
 \item Freeth, T., Bitsakis, Y., Moussas, X. et al. \textit{Decoding the ancient Greek astronomical calculator known as the Antikythera Mechanism}. Nature 444, No.\,7119 (2006): 587--591.
+\item Housman, A.\,E. \textit{The Application of Thought to Textual Criticism}. Proceedings of the Classical Association 18 (1921): 67--84（题记为节译自译）.
 \item Høyrup, J. \textit{Lengths, Widths, Surfaces: A Portrait of Old Babylonian Algebra and Its Kin}. New York: Springer, 2002（参证大英博物馆泥板 \texttt{BM 13901}）.
 \item Kardashev, N.\,S. \textit{Transmission of Information by Extraterrestrial Civilizations}. Soviet Astronomy 8 (1964): 217--221.
 \item Ke, Q., Ferrara, E., Radicchi, F., and Flammini, A. \textit{Defining and identifying Sleeping Beauties in science}. Proceedings of the National Academy of Sciences 112, No.\,24 (2015): 7426--7431.
 \item Needham, J., Ho, P.-Y., Lu, G.-D., and Sivin, N. \textit{Science and Civilisation in China}, Vol.\,5, Part 4: \textit{Spagyrical Discovery and Invention: Apparatus, Theories and Gifts}. Cambridge: Cambridge University Press, 1980.
 \item Netz, R., and Noel, W. \textit{The Archimedes Codex}. London: Weidenfeld \& Nicolson, 2007.
 \item Neugebauer, O., and Sachs, A. \textit{Mathematical Cuneiform Texts}. New Haven: American Oriental Society, 1945（参证哥伦比亚大学藏泥板 \texttt{Plimpton 322}）.
+\item Orwell, G. \textit{Nineteen Eighty-Four}. London: Secker \& Warburg, 1949（导论题记取第一部第三章）.
 \item Prokopenko, A.\,A., Karabanov, E.\,B., Williams, D.\,F. et al. \textit{The detailed record of climatic events during the past 75,000 yrs BP from the Lake Baikal drill core BDP-93-2}. Quaternary International 80--81 (2001): 59--68.
 \item Shannon, C.\,E. \textit{A Mathematical Theory of Communication}. Bell System Technical Journal 27 (1948): 379--423, 623--656.
 \item Trefethen, L.\,N., and Embree, M. \textit{Spectra and Pseudospectra: The Behavior of Nonnormal Matrices and Operators}. Princeton: Princeton University Press, 2005.
@@ -260,7 +269,7 @@ u_{\mathrm{sn}} = \sqrt{\frac{\theta_{\mathrm{c}} u_0}{1 - \theta_{\mathrm{c}}}}
 \item Баранников А.\,В. \textit{Введение в реконструктивную историографию}（《重构史学导论》）. М.: Изд-во МГУ, 2015.
 \item Баранников А.\,В. \textit{Атлас реконструкций лунных объектов}（《月面设施复原图集》）. СПб., 2016.
 \item Баранников А.\,В. \textit{Лунная прародина: опыт реконструкции}. М.: Изд-во МГУ, 2018.
-\item Соколов Б.\,П. \textit{Осадочные керны Байкала}（《贝加尔湖沉积岩芯》）. М.: Наука, 1961.
+\item Соколов Б.\,П. \textit{Осадочные керны Байкала}（《贝加尔湖沉积岩芯》）. М.: Изд-во АН СССР, 1961.
 \item Соколов Б.\,П. \textit{Филологические последствия поля забвения}（《记忆消除场的文献学后果》）. М.: Изд-во МГУ, 2019（ISBN 978-5-317-07108-0）.
 \end{list}
 
@@ -285,22 +294,23 @@ u_{\mathrm{sn}} = \sqrt{\frac{\theta_{\mathrm{c}} u_0}{1 - \theta_{\mathrm{c}}}}
 \texttt{BM 13901} & 古巴比伦二次方程楔形文字泥板 & 大英博物馆 & 二、五 \\
 \texttt{K 3375} & 尼尼微《吉尔伽美什史诗》第十一块泥板 & 大英博物馆 & 第四章 \\
 \texttt{Plimpton 322} & 古巴比伦毕达哥拉斯三元数泥板 & 哥伦比亚大学图书馆 & 第二章 \\
-\texttt{Harley MS 2767} & 维特鲁威《建筑十书》中世纪抄本 & 大英图书馆 & 第六章 \\
-\texttt{Ф.\,117, оп.\,4, д.\,2187} & 第 117 全宗 2187 号卷宗（含第 96—97 叶转抄表） & 俄罗斯科学院档案馆 & 三、七 \\
+\texttt{Harley MS 2767} & 维特鲁威《建筑十书》9 世纪第一季度抄本 & 大英图书馆 & 第六章 \\
+\texttt{Ф.\,117, оп.\,4, д.\,2187} & 第 117 全宗 2187 号卷宗（第 96 叶摘表，97 叶附记） & 俄罗斯科学院档案馆 & 三、七 \\
 \texttt{ФВ-1957-04} & 贝加尔湖高沉积率岩芯 4.71 米与 6.03 米微采档 & VFS 异常文献部 & 一、三 \\
-\texttt{ФВ-1963-46} & 静海七号关联微刻金属圆片光学与同位素检测档 & VFS 异常文献部 & 第五章 \\
-\texttt{ФВ-1969-03} & 独立隔离舱管理档（14 块薄合金板，记 1{,}764 年） & VFS 异常文献部 & 第五章 \\
-\texttt{VFS-1958-11} & 国际地球物理年极地与深海磁带三地调阅卡汇编 & VFS 异常文献部 & 第一章 \\
-\texttt{VFS-1964-02} & 索科洛夫 1964 年英译本删章对照及五十年引文核查 & VFS 异常文献部 & 第一章 \\
-\texttt{VFS-1979-14} & 卡尔达舍夫 1979 年未刊油印预印本（19 叶） & VFS 异常文献部 & 第二章 \\
-\texttt{VFS-1986-09} & 1986 年切尔诺贝利周边封存档案与预印本引文统计 & VFS 异常文献部 & 第一章 \\
-\texttt{VFS-1998-03} & 1969—1998 阿波罗样品调阅、听证与大众提及汇编 & VFS 异常文献部 & 一、四 \\
+\texttt{ФВ-1963-46} & 静海七号关联微刻金属圆片（含 2023 年检测档） & VFS 异常文献部 & 第五章 \\
+\texttt{ФВ-1969-03} & 独立隔离舱管理档（14 块薄合金板，跨 1{,}764 年） & VFS 异常文献部 & 第五章 \\
+\texttt{ФВ-1986-04} & 1986 年切尔诺贝利周边深钻断钻头原始封存记录 & VFS 异常文献部 & 第一章 \\
+\texttt{VFS-1958-11} & 国际地球物理年极地与深海磁带调阅卡汇编（续至 1994） & VFS 异常文献部 & 第一章 \\
+\texttt{VFS-1964-02} & 索科洛夫 1964 英译本删章对照及引文核查（续至 2014） & VFS 异常文献部 & 第一章 \\
+\texttt{VFS-1979-14} & 卡尔达舍夫 1979 未刊油印预印本（19 叶及分期草表） & VFS 异常文献部 & 二、三 \\
+\texttt{VFS-1986-09} & 1986 切尔诺贝利相关预印本引文追踪与 2023 补检清册 & VFS 异常文献部 & 第一章 \\
+\texttt{VFS-1998-03} & 跨领域母表与探月异常分表（1998 立卷、续至 2019） & VFS 异常文献部 & 一、四 \\
 \texttt{VFS-2022-05} & 巴兰尼科夫多版俄文专著与手稿勘误增量核查表 & VFS 异常文献部 & 第七章 \\
-\texttt{VFS-EU-1968-07} & 1600—1720 伦敦、巴黎、莱顿自然哲学印行统计 & VFS 欧洲分库 & 三、六 \\
-\texttt{VFS-EA-1959-03} & 1958 年黄河流域考古与谱牒课题组油印报告母本 & VFS 东亚分库 & 第七章 \\
+\texttt{VFS-EU-1968-07} & 1600—1720 伦敦、巴黎、莱顿自然哲学印行与生年回归 & VFS 欧洲分库 & 三、六 \\
+\texttt{VFS-EA-1959-03} & 1959 外送登记签及所附 1958 黄河流域油印报告母本 & VFS 东亚分库 & 第七章 \\
 \texttt{VFS-EA-1971-08} & 1600—1700 东亚精密工艺与航海典籍引文统计 & VFS 东亚分库 & 第六章 \\
 \texttt{VFS-EA-1972-04} & 东亚及丝路沿线密语工诀与明文工艺典籍跨代传抄统计 & VFS 东亚分库 & 第六章 \\
-\texttt{VFS-EA-1974-06} & 明末至清末四省方志与谱牒旧名号频次清退统计 & VFS 东亚分库 & 第七章 \\
+\texttt{VFS-EA-1974-06} & 明末至清末陕豫晋与江南四采样区谱牒旧名号清退统计 & VFS 东亚分库 & 第七章 \\
 \end{longtable}}
 
 % ======================= 索 引 =======================
@@ -317,53 +327,53 @@ u_{\mathrm{sn}} = \sqrt{\frac{\theta_{\mathrm{c}} u_0}{1 - \theta_{\mathrm{c}}}}
 \footnotesize\linespread{1.35}\selectfont
 \newcommand{\idx}[2]{\hangindent=1.4em \noindent #1\dotfill #2\par{}}
 \begin{multicols}{2}
-\idx{阿波罗计划}{27}
+\idx{阿波罗计划}{28}
 \idx{阿基米德}{1}
-\idx{安提基特拉}{33、67}
-\idx{鞍结分岔}{4、17、55、58、62、65}
-\idx{巴兰尼科夫}{3、14—16、34、45—46、48、64}
-\idx{贝加尔湖}{6、19、52、67}
-\idx{操作性相对标度}{3、40、52}
-\idx{场蚀算符}{3、26、28—29、39、47、58、64}
-\idx{切尔诺贝利}{3、7、11、68}
-\idx{单向棘轮}{3、22、24、41、48、56、64}
-\idx{第 117 全宗}{3、19、22—23、48、67}
-\idx{地月尺度}{36}
-\idx{东亚谱系}{49}
-\idx{动态活性依赖}{33、35、56、65}
-\idx{非平衡稳态}{38—39、41、43、49、56、65}
-\idx{非生命介质}{4、11、44}
-\idx{隔离舱}{34、36、67}
-\idx{国际地球物理年}{3、6、56、67}
-\idx{归类偏转}{25、40、46、51、65}
-\idx{环境场}{3、10、16、19—20、22—23、35—37、41、52、64}
-\idx{会昌五年}{3、13、52}
-\idx{吉尔伽美什史诗}{26、67}
-\idx{记忆消除场}{2、4、6、20、24、32、40、42、44、48、60}
-\idx{经验闭合}{4、52—54、65}
-\idx{静态冻结}{34、44、65}
-\idx{局域重分布}{40}
-\idx{卡尔达舍夫}{3—4、12、14—15、17、52、54—56、58、62、67}
-\idx{勘误表}{4、45—46、48}
-\idx{科学睡美人}{3、65}
-\idx{累计有效暴露量}{26、35、64}
-\idx{迈锡尼}{3、12、18、26、51—52}
-\idx{泥板}{3、12—13、26、33、52、66—67}
-\idx{偏微分方程}{3—4、15、53、55、58、62}
-\idx{弱影响者}{4、45、47—48、54、56、64}
-\idx{实证子空间}{28、42、47、65}
-\idx{索科洛夫}{6、8、10、19、46、48、67}
-\idx{通量守恒}{15、40}
-\idx{维特鲁威}{2、38、67}
-\idx{希尔伯特空间}{26—27、32、64—65}
-\idx{线形文字 B}{12—13、26、52}
-\idx{新唐书}{13、66}
-\idx{叙事子空间}{30—31}
-\idx{伊利亚特}{26}
-\idx{再编码}{39—40、44、65}
-\idx{哲学汇刊}{21}
-\idx{驻留场}{3、16—17、19、23—26、35—36、40—41、52—54、62—63}
-\idx{注意力坍缩}{14、64}
-\idx{Sylvester 算符方程}{4、30、58—59}
+\idx{安提基特拉}{35、71}
+\idx{鞍结分岔}{4、17、62、66—67}
+\idx{巴兰尼科夫}{3、14—16、36、40、49—50、68}
+\idx{贝加尔湖}{6、20、56、71}
+\idx{操作性相对标度}{3、11、56}
+\idx{场蚀算符}{3、27、29—30、42、51、62、68}
+\idx{切尔诺贝利}{3、7、11、71}
+\idx{单向棘轮}{3、20、24、39、44、52、60}
+\idx{第 117 全宗}{3、22—23、52、71}
+\idx{地月尺度}{38}
+\idx{东亚谱系}{53}
+\idx{动态活性依赖}{35、60、69}
+\idx{非平衡稳态}{41、43、45—47、53、69}
+\idx{非生命介质}{4、48}
+\idx{隔离舱}{36、39、71}
+\idx{国际地球物理年}{3、6、60、72}
+\idx{归类偏转}{26、42—43、50、69}
+\idx{环境场}{3、11、16、20—21、24—25、37—39、56、61}
+\idx{会昌五年}{3、13、56}
+\idx{吉尔伽美什史诗}{28、71}
+\idx{记忆消除场}{2、4、6、19、24、32、40、42、44、48、60}
+\idx{经验闭合}{4、56、58—59、69}
+\idx{静态冻结}{36、48、69}
+\idx{局域重分布}{41}
+\idx{卡尔达舍夫}{3—4、12、14—15、17、56、59—60、62、66}
+\idx{勘误表}{4、49—50、52}
+\idx{科学睡美人}{3、69}
+\idx{累计有效暴露量}{27、37、68}
+\idx{迈锡尼}{3、12、18、27、55—56}
+\idx{泥板}{3、12—13、28、35、56、70—71}
+\idx{偏微分方程}{3—4、15、58—60、62}
+\idx{弱影响者}{4、48—49、51—52、58、61}
+\idx{实证子空间}{29、45、51、69}
+\idx{索科洛夫}{6、8、10、20、50、52、72}
+\idx{通量守恒}{15、43}
+\idx{维特鲁威}{2、41、71}
+\idx{希尔伯特空间}{27—28、34、62、68}
+\idx{线形文字 B}{12、27、56}
+\idx{新唐书}{13、70}
+\idx{叙事子空间}{31—32}
+\idx{伊利亚特}{27}
+\idx{再编码}{42—43、48、69}
+\idx{哲学汇刊}{22、43}
+\idx{驻留场}{3、11、18、20、24—27、35、37、39、43、51、56、61、66}
+\idx{注意力坍缩}{14、68}
+\idx{Sylvester 算符方程}{31、62—63}
 \end{multicols}
 \endgroup
