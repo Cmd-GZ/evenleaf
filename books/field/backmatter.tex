@@ -104,7 +104,7 @@ y(s) &= e^{-s\mathcal{A}_{22}}(y_0 + Xx_0) - X e^{-s\mathcal{A}_{11}}x_0
 \end{appthm}
 
 \begin{proof}
-由式 \eqref{eq:app-closedform}，一方面恒有 $\|e^{-s\mathcal{A}_{11}}x_0\| \le e^{-\alpha_{\mathrm{fact}}s}\|x_0\|$；另一方面，对任意非零向量 $v \in \mathcal{H}_{\mathrm{myth}}$，由自伴谱定理有 $\|e^{-s\mathcal{A}_{22}}v\| \ge e^{-\beta_{\mathrm{myth}}s}\|v\|$。当 $y_0 + Xx_0 \neq 0$ 时，因 $\alpha_{\mathrm{fact}} > \beta_{\mathrm{myth}}$，慢衰减主项 $e^{-s\mathcal{A}_{22}}(y_0 + Xx_0)$ 渐近压倒快衰减项，遂得 $\|x(s)\| / \|\mathbf{w}(s)\| = O\bigl(e^{-(\alpha_{\mathrm{fact}} - \beta_{\mathrm{myth}})s}\bigr) \to 0$。反之，若 $y_0 + Xx_0 = 0$，则 $y(s) = -Xe^{-s\mathcal{A}_{11}}x_0$ 与 $x(s)$ 同速衰减，实证占比满足 $\|x(s)\| / \|\mathbf{w}(s)\| \ge (1 + \|X\|^2)^{-1/2} > 0$，不趋于零。对于第二条，当 $y_0 = 0$ 时由杜哈梅尔公式有 $y(s) = \int_0^s e^{-(s-u)\mathcal{A}_{22}}\mathcal{B}e^{-u\mathcal{A}_{11}}x_0\,du$；故 $y(s) \equiv 0$ 当且仅当对一切 $u \ge 0$ 恒有 $\mathcal{B}e^{-u\mathcal{A}_{11}}x_0 = 0$，即 $x_0 \in \mathcal{N}$（此时亦有 $Xx_0 = 0$）。
+由式 \eqref{eq:app-closedform}，一方面恒有 $\|e^{-s\mathcal{A}_{11}}x_0\| \le e^{-\alpha_{\mathrm{fact}}s}\|x_0\|$；另一方面，对任意非零向量 $v \in \mathcal{H}_{\mathrm{myth}}$，由自伴谱定理有 $\|e^{-s\mathcal{A}_{22}}v\| \ge e^{-\beta_{\mathrm{myth}}s}\|v\|$。当 $y_0 + Xx_0 \neq 0$ 时，因 $\alpha_{\mathrm{fact}} > \beta_{\mathrm{myth}}$，慢衰减主项 $e^{-s\mathcal{A}_{22}}(y_0 + Xx_0)$ 渐近压倒快衰减项，遂得 $\|x(s)\| / \|\mathbf{w}(s)\| = O\bigl(e^{-(\alpha_{\mathrm{fact}} - \beta_{\mathrm{myth}})s}\bigr) \to 0$。反之，若 $y_0 + Xx_0 = 0$，则 $y(s) = -Xe^{-s\mathcal{A}_{11}}x_0$ 与 $x(s)$ 同速衰减，实证占比满足 $\|x(s)\| / \|\mathbf{w}(s)\| \ge (1 + \|X\|^2)^{-1/2} > 0$，不趋于零。对于第二条，当 $y_0 = 0$ 时由 Duhamel 公式有 $y(s) = \int_0^s e^{-(s-u)\mathcal{A}_{22}}\mathcal{B}e^{-u\mathcal{A}_{11}}x_0\,du$；故 $y(s) \equiv 0$ 当且仅当对一切 $u \ge 0$ 恒有 $\mathcal{B}e^{-u\mathcal{A}_{11}}x_0 = 0$，即 $x_0 \in \mathcal{N}$（此时亦有 $Xx_0 = 0$）。
 \end{proof}
 
 \section*{三、二维投影约化显式解与瞬态隆起峰值}
@@ -323,7 +323,7 @@ u_{\mathrm{sn}} = \sqrt{\frac{\theta_{\mathrm{c}} u_0}{1 - \theta_{\mathrm{c}}}}
 \idx{鞍结分岔}{4、17、55、58、62、65}
 \idx{巴兰尼科夫}{3、14—16、34、45—46、48、64}
 \idx{贝加尔湖}{6、19、52、67}
-\idx{操作性相对标度}{2、40、52}
+\idx{操作性相对标度}{3、40、52}
 \idx{场蚀算符}{3、26、28—29、39、47、58、64}
 \idx{切尔诺贝利}{3、7、11、68}
 \idx{单向棘轮}{3、22、24、41、48、56、64}
@@ -332,7 +332,7 @@ u_{\mathrm{sn}} = \sqrt{\frac{\theta_{\mathrm{c}} u_0}{1 - \theta_{\mathrm{c}}}}
 \idx{东亚谱系}{49}
 \idx{动态活性依赖}{33、35、56、65}
 \idx{非平衡稳态}{38—39、41、43、49、56、65}
-\idx{非生命介质}{3、11、44}
+\idx{非生命介质}{4、11、44}
 \idx{隔离舱}{34、36、67}
 \idx{国际地球物理年}{3、6、56、67}
 \idx{归类偏转}{25、40、46、51、65}
@@ -354,7 +354,7 @@ u_{\mathrm{sn}} = \sqrt{\frac{\theta_{\mathrm{c}} u_0}{1 - \theta_{\mathrm{c}}}}
 \idx{实证子空间}{28、42、47、65}
 \idx{索科洛夫}{6、8、10、19、46、48、67}
 \idx{通量守恒}{15、40}
-\idx{维特鲁威}{1、38、67}
+\idx{维特鲁威}{2、38、67}
 \idx{希尔伯特空间}{26—27、32、64—65}
 \idx{线形文字 B}{12—13、26、52}
 \idx{新唐书}{13、66}
