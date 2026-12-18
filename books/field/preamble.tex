@@ -11,8 +11,9 @@
 % ---- 页眉用的书名（基座读 \volumetitle） ----
 \renewcommand{\volumetitle}{记忆消除场通论}
 
-% ---- 方程按章编号（(1.1)、(4.2)），配合基础物理与数理专著体例 ----
+% ---- 方程与定理按阿拉伯章号编号（(1.1)、定义 4.1），配合数理专著体例 ----
 \numberwithin{equation}{chapter}
+\renewcommand{\theequation}{\arabic{chapter}.\arabic{equation}}
 
 % ---- 章首小序 ----------------------------------------------------
 % 用法：\kaishou{两三行的提要}，紧接在 \epigraphbox 之后、第一节之前。
@@ -26,34 +27,81 @@
   \vspace{3mm}\par
   \endgroup}
 
-% ---- 数理专著专用定义／命题／注记环境（克制灰阶，契合丛书单色版式） ----
+% ---- 数理专著专用定义／命题／定理／推论框（与档案框呼应而有别） ----
+\newtcolorbox{fieldstmtbox}[2][]{%
+  enhanced, breakable,
+  colback=shade!45!white,
+  colframe=graphite!80,
+  colbacktitle=shade,
+  coltitle=ink,
+  fonttitle=\sffamily\small\bfseries,
+  boxrule=0.45pt,
+  leftrule=1.8pt,
+  titlerule=0.35pt,
+  titlerule style={graphite!55},
+  arc=0pt, outer arc=0pt,
+  left=11pt, right=11pt,
+  top=7pt, bottom=7pt,
+  toptitle=4pt, bottomtitle=4pt,
+  lefttitle=11pt, righttitle=11pt,
+  before skip=10pt, after skip=10pt,
+  pad at break=3mm,
+  parbox=false,
+  before upper={\parindent=0pt},
+  title={#2},
+  #1
+}
+
 \newcounter{fielddef}[chapter]
-\renewcommand{\thefielddef}{\thechapter.\arabic{fielddef}}
+\renewcommand{\thefielddef}{\arabic{chapter}.\arabic{fielddef}}
 \newenvironment{fielddef}[1][]{%
   \refstepcounter{fielddef}%
-  \par\vspace{2.5mm}\noindent
-  {\sffamily\small 定义 \thefielddef\if\relax\detokenize{#1}\relax\else（#1）\fi}\quad
-}{\par\vspace{2mm}}
+  \begin{fieldstmtbox}{定义 \thefielddef\if\relax\detokenize{#1}\relax\else（#1）\fi}%
+}{\end{fieldstmtbox}}
 
 \newcounter{fieldprop}[chapter]
-\renewcommand{\thefieldprop}{\thechapter.\arabic{fieldprop}}
+\renewcommand{\thefieldprop}{\arabic{chapter}.\arabic{fieldprop}}
 \newenvironment{fieldprop}[1][]{%
   \refstepcounter{fieldprop}%
-  \par\vspace{2.5mm}\noindent
-  {\sffamily\small 命题 \thefieldprop\if\relax\detokenize{#1}\relax\else（#1）\fi}\quad
-}{\par\vspace{2mm}}
+  \begin{fieldstmtbox}{命题 \thefieldprop\if\relax\detokenize{#1}\relax\else（#1）\fi}%
+}{\end{fieldstmtbox}}
+
+\newcounter{fieldthm}[chapter]
+\renewcommand{\thefieldthm}{\arabic{chapter}.\arabic{fieldthm}}
+\newenvironment{fieldthm}[1][]{%
+  \refstepcounter{fieldthm}%
+  \begin{fieldstmtbox}{定理 \thefieldthm\if\relax\detokenize{#1}\relax\else（#1）\fi}%
+}{\end{fieldstmtbox}}
+
+\newcounter{fieldcor}[chapter]
+\renewcommand{\thefieldcor}{\arabic{chapter}.\arabic{fieldcor}}
+\newenvironment{fieldcor}[1][]{%
+  \refstepcounter{fieldcor}%
+  \begin{fieldstmtbox}{推论 \thefieldcor\if\relax\detokenize{#1}\relax\else（#1）\fi}%
+}{\end{fieldstmtbox}}
+
+\usepackage{amsthm}
+\renewcommand{\proofname}{\sffamily\small 证明}
+\renewcommand{\qedsymbol}{$\square$}
+
+\newcounter{appthm}
+\renewcommand{\theappthm}{A.\arabic{appthm}}
+\newenvironment{appthm}[2][定理]{%
+  \refstepcounter{appthm}%
+  \begin{fieldstmtbox}[after skip=6pt]{#1 \theappthm\if\relax\detokenize{#2}\relax\else（#2）\fi}%
+}{\end{fieldstmtbox}}
 
 \newenvironment{fieldrem}{%
   \par\vspace{1.5mm}\noindent
   {\sffamily\small\color{graphite}注记}\quad\small\color{graphite}%
 }{\par\vspace{2mm}}
 
-% ---- 本书 ISBN 978-5-317-07108-0 的 EAN-13 图案（95 模块，30 段） ----
+% ---- 本书 ISBN 978-2-940718-01-6 的 EAN-13 图案（95 模块，30 段） ----
 \newcommand{\EANthirteenFD}[2]{%
   \foreach \a/\b in {0/1,2/1,4/3,8/2,13/1,16/1,
-                      18/3,23/1,25/4,30/1,32/2,36/2,
-                      39/3,43/2,46/1,48/1,50/3,55/1,
-                      57/1,61/1,64/2,68/2,71/3,76/1,
-                      78/1,81/1,85/3,90/1,92/1,94/1}{%
+                      19/2,22/2,27/1,29/2,33/3,37/1,
+                      41/2,44/1,46/1,48/1,50/1,54/1,
+                      57/2,61/2,64/1,67/1,71/3,76/1,
+                      78/2,82/2,85/1,87/1,92/1,94/1}{%
     \fill ({(\a)*(#1)},0) rectangle ({(\a+\b)*(#1)},#2);%
   }}
