@@ -6,6 +6,12 @@ on:
     paths:
       - 'books/**/*.tex'
       - 'books/*/build.sh'
+      - 'lean/**/*.lean'
+      - 'lean/lean-toolchain'
+      - 'lean/lakefile.toml'
+      - 'lean/lake-manifest.json'
+      - 'lean/INDEX.txt'
+      - 'scripts/field-proofs.py'
       - 'shared/**'
       - 'texmf/**'
       - '.github/workflows/render.yml'
@@ -13,6 +19,12 @@ on:
     paths:
       - 'books/**/*.tex'
       - 'books/*/build.sh'
+      - 'lean/**/*.lean'
+      - 'lean/lean-toolchain'
+      - 'lean/lakefile.toml'
+      - 'lean/lake-manifest.json'
+      - 'lean/INDEX.txt'
+      - 'scripts/field-proofs.py'
       - 'shared/**'
       - 'texmf/**'
       - '.github/workflows/render.yml'
@@ -80,14 +92,11 @@ jobs:
             BUILD_ALL=1
             REASON="手动触发全量重编"
           elif [ "$EVENT_NAME" = "pull_request" ]; then
-            CHANGED_FILES=$(git diff --name-only "$PR_BASE..HEAD" || true)
-            if printf '%s\n' "$CHANGED_FILES" | grep -qE '^(shared/|texmf/|\.github/workflows/render\.yml$)'; then
+            CHANGED_FILES=$(git -c core.quotepath=false diff --no-renames --name-only "$PR_BASE..HEAD")
+            if grep -qE '^(shared/|texmf/|\.github/workflows/render\.yml$)' <<< "$CHANGED_FILES"; then
               BUILD_ALL=1
               REASON="PR 涉及共用版式、texmf 或工作流变更"
             else
-              CHANGED_BOOKS=$(printf '%s\n' "$CHANGED_FILES" \
-                | grep -E '^books/[^/]+/(.+\.tex|build\.sh)$' \
-                | cut -d/ -f2 | sort -u | tr '\n' ' ')
               REASON="PR 按改动卷增量校验"
             fi
           else
@@ -104,19 +113,30 @@ jobs:
                 BUILD_ALL=1
                 REASON="历史 Release 基线 $PREV_SHA 不在当前提交历史中，回退全量编译"
               else
-                CHANGED_FILES=$(git diff --name-only "$PREV_SHA..HEAD" || true)
-                if printf '%s\n' "$CHANGED_FILES" | grep -qE '^(shared/|texmf/|\.github/workflows/render\.yml$)'; then
+                CHANGED_FILES=$(git -c core.quotepath=false diff --no-renames --name-only "$PREV_SHA..HEAD")
+                if grep -qE '^(shared/|texmf/|\.github/workflows/render\.yml$)' <<< "$CHANGED_FILES"; then
                   BUILD_ALL=1
                   REASON="相对 $PREV_SHA 涉及共用版式、texmf 或工作流变更"
                 else
-                  CHANGED_BOOKS=$(printf '%s\n' "$CHANGED_FILES" \
-                    | grep -E '^books/[^/]+/(.+\.tex|build\.sh)$' \
-                    | cut -d/ -f2 | sort -u | tr '\n' ' ')
                   REASON="相对 $PREV_SHA 按改动卷增量编译"
                 fi
               fi
             fi
           fi
+
+          # 证明包与《场》共用一个分发 PDF。单独改证明也要重建该卷。
+          PROOFS_CHANGED=true
+          if [ "$BUILD_ALL" -eq 0 ]; then
+            CHANGED_BOOKS=$(printf '%s\n' "$CHANGED_FILES" \
+              | awk -F/ '/^books\/[^/]+\/(.+\.tex|build\.sh)$/ { print $2 }' \
+              | sort -u | tr '\n' ' ')
+            if grep -Eq '^(lean/(.+\.lean|INDEX\.txt|lean-toolchain|lakefile\.toml|lake-manifest\.json)|scripts/field-proofs\.py)$' <<< "$CHANGED_FILES"; then
+              CHANGED_BOOKS="$CHANGED_BOOKS field"
+            else
+              PROOFS_CHANGED=false
+            fi
+          fi
+          echo "check_proofs=$PROOFS_CHANGED" >> "$GITHUB_OUTPUT"
 
           echo "判定结论：$REASON（BUILD_ALL=$BUILD_ALL，PREV_TAG=${PREV_TAG:-无}）"
 
@@ -151,7 +171,8 @@ jobs:
 
             DEST="books/$name/$DIST"
             if gh release download "$PREV_TAG" -p "$name.pdf" -O "$DEST" --clobber 2>/dev/null \
-               && pdfinfo "$DEST" >/dev/null 2>&1; then
+               && pdfinfo "$DEST" >/dev/null 2>&1 \
+               && { [ "$name" != field ] || python3 scripts/field-proofs.py check "$DEST"; }; then
               echo "复用 $name ← $PREV_TAG/$name.pdf（$(pdfinfo "$DEST" | awk '/^Pages/{print $2}') 页）"
               printf '%s\treused\t%s\n' "$name" "$PREV_SHA" >> .ci/book_source.tsv
             else
@@ -346,6 +367,21 @@ jobs:
             fi
           done < .ci/book_source.tsv
           exit "$fail"
+
+      - name: 从分发 PDF 提取数学附证并复核
+        if: steps.plan.outputs.check_proofs == 'true'
+        env:
+          MATHLIB_NO_CACHE_ON_UPDATE: '1'
+          LEAN_NUM_THREADS: '4'
+        run: |
+          set -euo pipefail
+          DIST=$(sed -n 's/^DIST="\(.*\)"$/\1/p' books/field/build.sh)
+          python3 scripts/field-proofs.py check "books/field/$DIST" --extract .ci/fieldproofs
+          sudo apt-get install -y -qq --no-install-recommends elan
+          cd .ci/fieldproofs
+          lake exe cache get FieldModel.lean Checks.lean
+          lake build
+          lake test
 
       - name: 上传 PDF
         uses: actions/upload-artifact@v4

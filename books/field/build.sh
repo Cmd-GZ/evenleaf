@@ -7,7 +7,7 @@
 #         记忆消除场通论.pdf        （分发副本，不入库；由 CI 发布至 Release）
 #         构建日志 build.log（不入库）
 #
-# 依赖：  xelatex（TeX Live 2022+）
+# 依赖：  xelatex（TeX Live 2022+）、Python 3、Poppler（pdfinfo、pdfattach、pdfdetach）
 #         ctex / xeCJK / zhnumber（用户态安装，见 scripts/setup-tex.sh）
 #         字体：Noto Serif、Noto Sans、Noto Serif CJK SC、Noto Sans CJK SC
 # ---------------------------------------------------------------------------
@@ -21,8 +21,10 @@ DIST="记忆消除场通论.pdf"
 PASSES=3   # 3 遍是下限：目录/交叉引用 1 遍、remember picture 定位 1 遍、稳定 1 遍
 
 # ---- 前置检查 -------------------------------------------------------------
-command -v xelatex >/dev/null 2>&1 || {
-  echo "错误：未找到 xelatex，请先安装 TeX Live。" >&2; exit 1; }
+for tool in xelatex python3 pdfinfo pdfattach pdfdetach; do
+  command -v "$tool" >/dev/null 2>&1 || {
+    echo "错误：未找到 $tool，请检查 TeX Live、Python 3 和 Poppler。" >&2; exit 1; }
+done
 
 # 中文宏包：优先使用系统 TeX Live；系统缺包时回退到仓库内的 texmf/
 if ! kpsewhich ctex.sty >/dev/null 2>&1; then
@@ -60,5 +62,7 @@ if [ "$MISS" -gt 0 ]; then
   echo "警告：存在缺字，见 build.log 中的 'Missing character'。" >&2
 fi
 
-cp -f "$JOB.pdf" "$DIST"
+# 最后一遍排版后嵌入附证，回读核对通过后才替换分发副本。
+python3 "$ROOT/scripts/field-proofs.py" attach "$JOB.pdf" "$DIST"
+cp -f "$DIST" "$JOB.pdf"
 echo "构建完成：$DIST"

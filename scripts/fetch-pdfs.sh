@@ -10,7 +10,7 @@
 # 判定方式（两条并用）：
 #   1. 版本闸：Release 的标签形如 build-YYYY-MM-DD-<sha>；把 <sha> 与本地
 #      「最近一次动过构建输入」的提交（books/**/*.tex、books/*/build.sh、
-#      shared/、texmf/ 与 render.yml 自身）比对，不一致说明远端还没编到这一版，不下。
+#      《场》的附证源码和打包脚本、shared/、texmf/ 与 render.yml 自身）比对。
 #   2. 状态提示：查该提交对应的 Actions 运行，报告 queued / in_progress /
 #      success / failure，便于判断是「还没轮到」还是「编挂了」。
 #      状态只作提示，不单独作为下载依据——运行成功也可能对应旧提交。
@@ -58,6 +58,8 @@ api() {
 # 默认 pathspec 里 books/**/*.tex 已覆盖 books/<卷>/ch1.tex 这类直接位于卷目录下的文件。
 want_full=$(git log -1 --format=%H -- \
   'books/**/*.tex' 'books/*/build.sh' 'shared' 'texmf' '.github/workflows/render.yml' \
+  ':(glob)lean/**/*.lean' 'lean/lean-toolchain' 'lean/lakefile.toml' 'lean/lake-manifest.json' \
+  'lean/INDEX.txt' 'scripts/field-proofs.py' \
   2>/dev/null || true)
 want=${want_full:0:7}
 [ -n "$want" ] || { echo "错误：取不到 books/ 的最近提交，确认在仓库根目录运行。" >&2; exit 1; }

@@ -1,0 +1,78 @@
+《记忆消除场通论》　数学附证
+电子本附注　证明索引
+
+下列编号与附录一相同。各条先列文件名，随后列出可在文件中检索的定理名。
+除另有说明外，证明文件均在 FieldModel 目录下。阅读源文件可用任何支持
+UTF-8 的文本编辑器。文末列有用 Lean 复核的步骤。
+
+A.1　整体增生性与长期渐近归零
+  Spectrum.lean      theorem_A1        从谱下界与耦合上界推出结论
+  Block.lean         decay_bound       加权能量衰减估计
+  此处用加权能量法证明长期归零，与书中给出的证明路径有别。
+
+A.2　Sylvester 算符方程与块对角相似分解
+  Sylvester.lean     integral_tendsto  算符积分收敛
+  Diagonal.lean      theorem_A2        解的存在唯一性、范数界及闭式解
+
+A.3　长期故事化与纯淡忘的充要判据
+  Dominance.lean     share_limit_iff   实证占比趋零的充要条件
+  Uncoupled.lean     corollary_A3      两项结论及最大不变子空间
+  过渡情形的算例另见 Checks/Transition.lean。
+
+A.4　二维约化瞬态隆起与总模长单调性
+  TwoModes.lean      proposition_A4    峰值位置与高度
+                     rising，falling   峰值两侧的变化
+                     transient         叙事分量长期趋零
+
+A.5　空间均匀约化的双稳态与鞍结分岔
+  Scaling.lean       rescale           空间均匀约化及无量纲化
+  Bistability.lean   proposition_A5    双稳态的充要条件
+  Fold.lean          nondegenerate     鞍结分岔的非退化条件
+  Branches.lean      coalescence       正平衡支的合并
+  Bistability.lean   critical_basins   临界点两侧的吸引域
+                     collapse          超临界阻尼下的长期归零
+  Window.lean        Branches.window   高场持续时长与退潮后的恢复
+
+第三章　驻留场
+  Ratchet.lean       SolvesOn.monotone 单调性
+                     SolvesOn.unique   初值解的唯一性
+                     segment_solves    常值段的解析解
+                     envelope_error    常值段的近似误差
+  一般时变环境下的单调性和唯一性以解存在为前提。
+
+第八章　两组高场算例
+  Peak.lean          peak25            R = 25
+                     peak15            R = 15
+  Passage.lean       elapsed           以年计的穿越时间
+  RationalBounds.lean                  对数与反正切增量的有理数界
+  PassageBounds.lean                   两组算例的分段估计
+
+  以 R = 1 时的精确上稳态为初值，以中间不稳定平衡点为恢复门槛。
+  其余参数取第二章图 2-1 所列数值。下列上下界均为严格不等式。
+
+  R = 25    37.165 < 穿越年数 < 37.166    96.029% < 第 50 年累计削减率 < 96.031%
+  R = 15    92.593 < 穿越年数 < 92.594    79.657% < 第 50 年累计削减率 < 79.659%
+
+  分离变量后直接估计两存量之间的耗时，独立核验正文的数值积分结果。
+  证明限于给定模型及其假设。经验系数与史料依据的适用性仍须另行判断。
+
+复核方法
+  电子本所附证明采用 Lean 4.37.0 和 mathlib v4.37.0。
+  首次运行需安装 Elan，并可联网取得工具链、数学库和预编译文件。
+  解压后在 lakefile.toml 所在目录依次执行
+
+    lake exe cache get FieldModel.lean Checks.lean
+    lake build
+    lake test
+
+  若需用 Lean 内核重放全部证明，可再执行
+
+    lake env leanchecker -v FieldModel Checks
+
+  数学库版本由 lake-manifest.json 固定。Checks.lean 同时检查各项证明
+  对公理的依赖。所用标准公理为 propext、Classical.choice 与 Quot.sound。
+
+许可
+  本书所附证明按 CC BY-NC-SA 4.0 许可使用。
+  https://creativecommons.org/licenses/by-nc-sa/4.0/
+  另行取得的工具链及数学库各依其原有许可使用。

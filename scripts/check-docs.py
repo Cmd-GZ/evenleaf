@@ -2,7 +2,7 @@
 """
 check-docs.py — 全仓 Markdown 文档结构、链接、档号与排版自动校验脚本
 
-校验范围（跳过 .git / ignores / .github / texmf / node_modules）：
+校验范围（跳过 .git / ignores / .github / texmf / node_modules / .lake）：
   [ERROR] 1. 相对 Markdown 链接有效性（文件／目录存在性）
   [ERROR] 2. 跨文档与文内 § 节次引用有效性（含 ### 子节名与编号列表项）
   [ERROR] 3. Markdown 表格列数与分隔行规范性（含损坏分隔行拦截）
@@ -31,7 +31,7 @@ from pathlib import Path
 from typing import Iterable
 
 ROOT = Path(__file__).resolve().parent.parent
-SKIP_DIRS = {".git", "ignores", ".github", "texmf", "node_modules", "__pycache__"}
+SKIP_DIRS = {".git", "ignores", ".github", "texmf", "node_modules", ".lake", "__pycache__"}
 RULE_META_FILES = {
     "AGENTS.md",
     "worldview/AGENTS.md",
