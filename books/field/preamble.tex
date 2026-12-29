@@ -96,6 +96,21 @@
   {\sffamily\small\color{graphite}注记}\quad\small\color{graphite}%
 }{\par\vspace{2mm}}
 
+% ---- 电子本出版方补充说明块（灰线细字，与定理框区分） ----
+\newtcolorbox{ednotebox}[1]{%
+  enhanced,
+  colback=white,
+  colframe=rulegrey,
+  boxrule=0pt,
+  leftrule=1.2pt,
+  arc=0pt, outer arc=0pt,
+  left=9pt, right=4pt,
+  top=2pt, bottom=2pt,
+  before skip=8pt, after skip=8pt,
+  fontupper=\footnotesize\linespread{1.32}\selectfont\color{pencil},
+  before upper={\parindent=0pt{\sffamily\color{graphite}#1}\par\vspace{2pt}},
+}
+
 % ---- 本书 ISBN 978-2-940718-01-6 的 EAN-13 图案（95 模块，30 段） ----
 \newcommand{\EANthirteenFD}[2]{%
   \foreach \a/\b in {0/1,2/1,4/3,8/2,13/1,16/1,
